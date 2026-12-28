@@ -96,9 +96,15 @@ public sealed record NetState(IReadOnlyList<NetAdapter> Adapters)
     /// <summary>Web traffic is set to go through a proxy server typed into Settings.</summary>
     public bool ProxyOn { get; init; }
 
-    /// <summary>The connection the checks look at: a cable first, as Windows itself prefers it, then Wi-Fi.</summary>
+    /// <summary>
+    /// The connection the checks look at: one that has a router, as that's where Windows sends traffic, and then a cable
+    /// before Wi-Fi, as Windows itself prefers it.
+    /// </summary>
     [JsonIgnore]
-    public NetAdapter? InUse => Adapters.Where(a => a.Connected && a.Kind != AdapterKind.Other).OrderBy(a => a.Kind == AdapterKind.Cable ? 0 : 1).FirstOrDefault();
+    public NetAdapter? InUse => Adapters.Where(a => a.Connected && a.Kind != AdapterKind.Other)
+        .OrderByDescending(a => a.HasRouter)
+        .ThenBy(a => a.Kind == AdapterKind.Cable ? 0 : 1)
+        .FirstOrDefault();
 
     [JsonIgnore]
     public IEnumerable<NetAdapter> Real => Adapters.Where(a => a.Kind != AdapterKind.Other);
@@ -120,7 +126,7 @@ public static class NetKinds
 {
     private static readonly string[] WifiWords = ["Wi-Fi", "WiFi", "Wireless", "WLAN", "802.11"];
 
-    private static readonly string[] OtherWords = ["Bluetooth", "Virtual", "VPN", "TAP-", "Hyper-V", "Remote NDIS", "Mobile Broadband", "WAN Miniport", "Loopback"];
+    private static readonly string[] OtherWords = ["Bluetooth", "Virtual", "VPN", "TAP-", "Remote NDIS", "Mobile Broadband", "WAN Miniport", "Loopback"];
 
     public static AdapterKind KindOf(string name, NetworkInterfaceType? type)
     {

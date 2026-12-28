@@ -125,7 +125,7 @@ public class LicenceViewModelTests
 
         await vm.RemoveThisPcCommand.ExecuteAsync(null);
 
-        Assert.StartsWith("Remove Pro from this PC?", Assert.Single(_dialogs.Asked));
+        Assert.StartsWith("This PC will go back to the free version", Assert.Single(_dialogs.Asked));
         Assert.Equal(0, _service.Deactivations);
         Assert.True(manager.Current.IsPro);
     }

@@ -2,6 +2,7 @@ using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Logging;
 using AMFixIt.Core.Platform;
+using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 using AMFixIt.Services;
 using AMFixIt.ViewModels;
@@ -38,6 +39,8 @@ internal sealed class FakeShell : IShell
     public void OpenSettings(string address) => Opened.Add(address);
 
     public void OpenDeviceManager() => Opened.Add("Device Manager");
+
+    public void OpenSignInPage() => Opened.Add("sign-in page");
 }
 
 internal sealed class FakeDialogs : IDialogService
@@ -135,17 +138,61 @@ internal sealed class FakeTone : ITestSound
     }
 }
 
+internal sealed class FakePrinterSystem(PrinterState state) : IPrinterSystem
+{
+    public PrinterState State { get; set; } = state;
+
+    public List<string> Calls { get; } = [];
+
+    public static PrinterState PdfChosen() => new(
+        [new Printer("Microsoft Print to PDF", "PORTPROMPT:", true), new Printer("HP DeskJet", "USB001", false)],
+        ServiceState.Running);
+
+    public Task<PrinterState> ReadAsync(CancellationToken stop = default) => Task.FromResult(State);
+
+    public bool ChoosePrinter(string name)
+    {
+        Calls.Add($"choose {name}");
+        State = State with { Printers = State.Printers.Select(p => p with { IsDefault = p.Name == name }).ToList() };
+        return true;
+    }
+
+    public bool PrintTestPage(string name)
+    {
+        Calls.Add($"test page {name}");
+        return true;
+    }
+}
+
 internal static class Screens
 {
-    public static (SoundViewModel Screen, FakeSoundSystem Sound, LastFix Last, FakeDialogs Dialogs) Sound(SoundState state, IPermissionHelper? permission = null, bool dryRun = false)
+    public static (ProblemViewModel Screen, FakePrinterSystem Printers, LastFix Last, FakeDialogs Dialogs) Printer(PrinterState state, IPermissionHelper? permission = null)
+    {
+        var printers = new FakePrinterSystem(state);
+        var log = new MemoryLog();
+        var last = new LastFix(Path.Combine(Path.GetTempPath(), "amfixit-ui-tests", Guid.NewGuid().ToString("N"), "last-fix.json"), log);
+        var dialogs = new FakeDialogs();
+        var problem = new PrinterProblem(printers, new PrinterFixes(printers, permission ?? new FakePermission(), log), log);
+        var screen = new ProblemViewModel(problem, PrinterActions.Make(problem, printers, new FakeShell(), log), last, dialogs, log);
+        return (screen, printers, last, dialogs);
+    }
+
+    public static (ProblemViewModel Screen, FakeSoundSystem Sound, LastFix Last, FakeDialogs Dialogs) Sound(SoundState state, IPermissionHelper? permission = null, bool dryRun = false)
     {
         var sound = new FakeSoundSystem(state);
         var log = new MemoryLog();
         var last = new LastFix(Path.Combine(Path.GetTempPath(), "amfixit-ui-tests", Guid.NewGuid().ToString("N"), "last-fix.json"), log);
         var dialogs = new FakeDialogs();
-        var screen = new SoundViewModel(sound, new SoundFixes(sound, permission ?? new FakePermission(), log, dryRun: dryRun), last, new FakeTone(), dialogs, new FakeShell(), log);
+        var problem = new SoundProblem(sound, new SoundFixes(sound, permission ?? new FakePermission(), log, dryRun: dryRun), log);
+        var screen = new ProblemViewModel(problem, SoundActions.Make(new FakeTone(), dialogs, new FakeShell(), log), last, dialogs, log);
         return (screen, sound, last, dialogs);
     }
 
-    public static MainViewModel Home(SoundViewModel sound, AppOptions? options = null) => new(new MemoryLog(), new FakeShell(), options ?? AppOptions.Default, sound);
+    public static MainViewModel Home(ProblemViewModel sound, AppOptions? options = null, ProblemViewModel? printer = null) => new(new MemoryLog(), new FakeShell(), options ?? AppOptions.Default,
+    [
+        new(FixText.Problems.Sound, FixText.Problems.SoundDescription, sound),
+        new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printer),
+        new(FixText.Problems.Internet, FixText.Problems.InternetDescription, null),
+        new(FixText.Problems.Camera, FixText.Problems.CameraDescription, null),
+    ]);
 }

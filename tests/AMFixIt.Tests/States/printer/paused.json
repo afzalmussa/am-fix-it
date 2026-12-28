@@ -1,0 +1,46 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Someone paused the printer in Windows.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": false,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "HP DeskJet 2720e series",
+        "port": "USB001",
+        "isDefault": true,
+        "driver": "HP DeskJet 2700 series PCL-3",
+        "paused": true,
+        "waiting": 2
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.paused",
+      "state": "Problem",
+      "fix": "ResumePrinter"
+    }
+  ]
+}

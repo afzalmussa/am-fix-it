@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace AMFixIt.Core.Sound;
 
 /// <summary>What kind of thing sound comes out of. Decides which output is the likeliest one the person wants.</summary>
@@ -58,6 +60,7 @@ public sealed record SoundCard(string InstanceId, string Name, int ProblemCode)
 {
     public const int SwitchedOffCode = 22;
 
+    [JsonIgnore]
     public bool IsSwitchedOff => ProblemCode == SwitchedOffCode;
 }
 
@@ -77,8 +80,10 @@ public sealed record SoundState(IReadOnlyList<SoundOutput> Outputs, IReadOnlyLis
     /// <summary>Device Manager didn't answer, so an empty list doesn't mean there are none.</summary>
     public bool CardsUnknown { get; init; }
 
+    [JsonIgnore]
     public SoundOutput? Default => Outputs.FirstOrDefault(o => o.IsDefault && o.State == OutputState.Active);
 
+    [JsonIgnore]
     public IEnumerable<SoundOutput> Active => Outputs.Where(o => o.State == OutputState.Active);
 }
 

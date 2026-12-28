@@ -3,13 +3,17 @@ using System.Windows;
 using System.Windows.Threading;
 using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Internet;
 using AMFixIt.Core.Logging;
+using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 using AMFixIt.Services;
 using AMFixIt.ViewModels;
 using AMFixIt.Views;
 using AMFixIt.Windows.Fixing;
+using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Platform;
+using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
 
 namespace AMFixIt;
@@ -72,14 +76,32 @@ public partial class App : Application
         var sound = new WindowsSoundSystem(log);
         var permission = new PermissionHelper(Environment.ProcessPath ?? "AMFixIt.exe", log);
         var lastFix = new LastFix(AppPaths.LastFix, log);
-        var soundScreen = new SoundViewModel(sound, new SoundFixes(sound, permission, log, dryRun: options.DryRun), lastFix, new WindowsTestSound(), dialogs, shell, log);
+        var soundScreen = new ProblemViewModel(
+            new SoundProblem(sound, new SoundFixes(sound, permission, log, dryRun: options.DryRun), log),
+            SoundActions.Make(new WindowsTestSound(), dialogs, shell, log),
+            lastFix, dialogs, log);
+        var printers = new WindowsPrinterSystem(log);
+        var printerProblem = new PrinterProblem(printers, new PrinterFixes(printers, permission, log, dryRun: options.DryRun), log);
+        var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log);
+        var net = new WindowsNetSystem(log);
+        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log);
+        var screens = new[] { soundScreen, printerScreen, netScreen };
 
-        var window = new MainWindow { DataContext = new MainViewModel(log, shell, options, soundScreen) };
+        var window = new MainWindow
+        {
+            DataContext = new MainViewModel(log, shell, options,
+            [
+                new(FixText.Problems.Sound, FixText.Problems.SoundDescription, soundScreen),
+                new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printerScreen),
+                new(FixText.Problems.Internet, FixText.Problems.InternetDescription, netScreen),
+                new(FixText.Problems.Camera, FixText.Problems.CameraDescription, null),
+            ]),
+        };
         MainWindow = window;
         window.Closing += (_, args) =>
         {
             // A fix with permission finishes on its own, but the window should still say how it went.
-            if (soundScreen.IsBusy && !dialogs.Confirm("Close AM Fix It?", "A fix is still running. If you close now, you won't see whether it worked.", "Close anyway", "Keep it open"))
+            if (screens.Any(s => s.IsBusy) && !dialogs.Confirm("Close AM Fix It?", "A fix is still running. If you close now, you won't see whether it worked.", "Close anyway", "Keep it open"))
             {
                 args.Cancel = true;
             }

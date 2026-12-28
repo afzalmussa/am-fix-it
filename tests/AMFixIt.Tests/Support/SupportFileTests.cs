@@ -1,3 +1,4 @@
+using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 using AMFixIt.Core.Support;
 
@@ -51,5 +52,29 @@ public class SupportFileTests
     public void The_file_name_says_what_it_is_and_when()
     {
         Assert.Equal("AM Fix It sound details 2026-12-28 1130.json", SupportFile.FileName("sound", Saved));
+    }
+
+    [Fact]
+    public void Shared_printers_lose_the_name_of_the_pc_they_are_on_and_network_ports_lose_their_address()
+    {
+        var state = new PrinterState(
+            [
+                new Printer(@"\\SAMS-LAPTOP\HP LaserJet", "SAMS-LAPTOP", true),
+                new Printer(@"\\sams-laptop\Canon", "SAMS-LAPTOP", false),
+                new Printer(@"\\STUDY\Epson", "STUDY", false),
+                new Printer("Brother", "192.168.1.40", false) { HasNetworkAddress = true },
+                new Printer("HP DeskJet", "USB001", false),
+            ],
+            ServiceState.Running);
+
+        var file = SupportFile.ForPrinter(state, "0.2.0", "Windows 11", Saved);
+        var json = file.Write();
+
+        Assert.DoesNotContain("SAMS", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("STUDY", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("192.168", json, StringComparison.Ordinal);
+        Assert.Equal([@"\\PC 1\HP LaserJet", @"\\PC 1\Canon", @"\\PC 2\Epson", "Brother", "HP DeskJet"], file.Printer!.Printers.Select(p => p.Name));
+        Assert.Equal("USB001", file.Printer.Printers[^1].Port);
+        Assert.Equal(file.Printer.Printers, SupportFile.Read(json)?.Printer?.Printers);
     }
 }

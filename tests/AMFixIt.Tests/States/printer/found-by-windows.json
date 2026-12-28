@@ -1,0 +1,43 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "A Wi-Fi printer Windows found itself, so its address isn't known.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": false,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "Brother HL-L2350DW series",
+        "port": "WSD-3f2c9a1e-0b44-4d1a-9d1f-6b0d2c0a7e11",
+        "isDefault": true,
+        "driver": "Brother HL-L2350DW series"
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.ready",
+      "state": "CantTell"
+    }
+  ]
+}

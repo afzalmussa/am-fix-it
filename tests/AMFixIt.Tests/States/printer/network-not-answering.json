@@ -1,0 +1,46 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Wi-Fi printer switched off or on another network.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": false,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "Canon TS5150 series",
+        "port": "network port",
+        "isDefault": true,
+        "driver": "Canon TS5100 series",
+        "hasNetworkAddress": true,
+        "answers": false,
+        "waiting": 1
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.network",
+      "state": "Problem"
+    }
+  ]
+}

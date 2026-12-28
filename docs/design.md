@@ -41,3 +41,42 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 **Support file.** "Save details for support" writes exactly what the checks read, in the same shape the tests read. Bluetooth names, which are often people's names, become "Bluetooth device 1" and so on, everywhere they appear. Each file sent in goes into `tests/AMFixIt.Tests/States/sound` with what the app should have found, and becomes a test.
 
 **Testing without hardware.** Recorded states cover the decisions. The build server reads its own sound settings through the real interfaces, and on Windows 11 restarts the sound services through the part with permission. Every fix has a step in TESTING.md that causes the fault on purpose on any PC.
+
+## Phase 2: printer
+
+**One screen for every problem.** The sound screen became a problem screen that any problem fills in (`IProblem`): its checks, its fixes, its own buttons such as the test page, and its support file. Wi-Fi and camera use the same screen.
+
+**Only the printer documents go to is looked at closely.** That's the one that isn't printing. When it's Microsoft Print to PDF or another file printer and there's only one real printer, that one is looked at instead. Print to PDF as the default is "Worth a look", not a problem, since some people choose it on purpose. The printer offered in its place is one with documents waiting, then one plugged in by cable, then one on the network.
+
+**Printers are read through WMI** (`Win32_Printer`, `Win32_PrintJob`, `Win32_TCPIPPrinterPort`), never through PowerShell or WMIC. Paused is read from both the new and the old status, because some drivers only fill in one. A document counts as stuck if Windows says it went wrong or it has waited ten minutes without printing. Documents are counted, never named.
+
+**Reaching a network printer.** When Windows knows a printer's address, the app tries to connect to its print port for three seconds. Printers Windows found itself (WSD) have no address the app can try, so they're "Couldn't check" rather than fine, and the test page is the way to find out.
+
+**Which printer fixes need permission.** Choosing the default printer is the person's own setting and needs nothing. Pausing, offline mode and the queue belong to the printer, which Windows only lets administrators change, so those go through the part with permission. That part finds the printer by reading every printer's name and comparing, so a name sent to it can't change the query, and it only ever deletes `.SPL` and `.SHD` files in Windows' own spool folder. If anything goes wrong while the print service is stopped, it starts it again before giving up.
+
+**Clearing the queue deletes everyone's documents,** on every printer, because that's the only way to clear one that won't cancel. The confirm box says so and that they'll need printing again.
+
+**Free or Pro.** The plan puts un-pausing a printer in Free, but it needs permission like the Pro fixes. Phase 5 decides this per fix rather than by whether it needs permission.
+
+**Support file.** Shared printers are named after the PC they're on, which is often a person's name, so that becomes "PC 1". Network ports carry home network addresses, so they become "network port". The printer's own name stays, as it's usually the maker and model. Recorded states are in `tests/AMFixIt.Tests/States/printer`.
+
+**Testing without a printer.** The build server always has Microsoft Print to PDF. On Windows 11 the build pauses it, ticks "Use printer offline" and stops the print service, then fixes each through the part with permission, and clears the queue. Everything needing a real printer is in TESTING.md.
+
+## Phase 3: Wi-Fi and internet
+
+**Link by link, stopping at the first break.** Adapter, Wi-Fi, address, router, names, proxy, internet. Everything after a broken link fails too, so listing it would only bury the cause. When the internet works, the router and names lines are left out, as they've plainly worked.
+
+**A cable comes first.** When both a cable and Wi-Fi are connected, Windows sends traffic down the cable, so that's the connection checked. A switched-off Wi-Fi adapter only counts as a problem when nothing else is connected, because people on a cable switch Wi-Fi off on purpose.
+
+**How each link is read.** Adapters come from WMI (`Win32_NetworkAdapter`, physical only) joined to .NET's network interfaces by id, which give the address, whether it came from the router and the router's address. A switched-off adapter isn't in .NET's list, so its name decides whether it's Wi-Fi. The Wi-Fi radio and signal come from Windows' own Radios and Connectivity interfaces, the ones the taskbar uses. The router is pinged twice. Names are looked up with `www.msftconnecttest.com`, and the internet is tried by loading Microsoft's `connecttest.txt`, the same page Windows loads, through the person's proxy settings. Anything else coming back means a sign-in page.
+
+**Nothing personal is read.** The Wi-Fi network's name is never asked for, addresses are used only to ping the router and are never kept, and the support file needs nothing taken out.
+
+**Which fixes need permission.** Switching Wi-Fi on, turning off the proxy and forgetting saved website addresses are the person's own settings, so they need nothing. Switching an adapter on, restarting WLAN AutoConfig and asking for a new address need administrator rights. The part with permission finds the connection by reading every connection's id and comparing, refuses one whose address was typed in, and accepts only sound, network and camera devices to switch on.
+
+**Never:** Network reset, forgetting networks, reading Wi-Fi passwords, the firewall, or changing DNS servers. Each either can't be undone or has a better home in AM Keep Safe.
+
+**Get Help with no internet.** Microsoft's own network fix now lives in the Get Help app. Whether it works with no internet hasn't been checked, because it needs a real PC with the internet cut. It's step 13 of TESTING.md's version 0.3 list.
+
+**Testing without Wi-Fi.** The build machines are on a cable, so the build reads the real connection and expects the internet to work, forgets saved addresses for real, and on Windows 11 checks the part with permission refuses a connection that isn't there. Asking for a new address isn't tried there, as it could cut the build machine off. Recorded states cover every link.
+

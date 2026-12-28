@@ -11,7 +11,7 @@ Each fault below can be caused on purpose on any PC, whatever its hardware. Caus
 Before you start, open Settings > System > Sound next to AM Fix It.
 
 1. **Opens without asking for administrator permission.** Double-click `AMFixIt.exe`. You may see the blue SmartScreen box (More info, Run anyway). You shouldn't see the "allow this app to make changes" box.
-2. **The first screen** lists No sound, Printer won't print, No Wi-Fi or internet and Camera not working. Only No sound opens. The others say "Not ready yet".
+2. **The first screen** lists No sound, Printer won't print, No Wi-Fi or internet and Camera not working. The ones not built yet say "Not ready yet".
 3. **All fine.** With sound working, choose **No sound**. Every line says "Looks fine". **Play a test sound**: you hear two notes and it asks whether you heard them. Answer **No** and it explains what to try.
 4. **Muted** (`TurnUpOutput`). Mute with the keyboard or the taskbar. **Check again**: Volume says "Needs fixing". Click **Turn it up**, say yes. It unmutes and says "Fixed". **Undo** mutes it again.
 5. **Too quiet** (`TurnUpOutput`). Set the volume to 1 or 2. It finds it, and **Turn it up** sets it to 50. **Undo** puts it back.
@@ -28,3 +28,37 @@ Before you start, open Settings > System > Sound next to AM Fix It.
 16. **Log.** **View log** has a line for every check and every fix.
 
 Note anything that looks wrong, with what Sound settings showed at the time.
+
+## Version 0.2 (phase 2): printer
+
+Printer won't print now opens from the first screen too. Before you start, open Settings > Bluetooth & devices > Printers & scanners next to AM Fix It. Steps 1 to 6 need a real printer, plugged in or on Wi-Fi. Steps 7 to 10 work on any PC.
+
+1. **All fine.** With your printer working and chosen in Windows, choose **Printer won't print**. Every line says "Looks fine", and the last one names your printer. **Print a test page**: a page comes out, and the screen says it was sent.
+2. **Print to PDF chosen** (`ChoosePrinter`). In Printers & scanners, turn off "Let Windows manage my default printer", open Microsoft Print to PDF and click Set as default. **Check again**: Where documents go says "Worth a look" and names your real printer. **Use** switches to it. **Undo** switches back to Print to PDF, so set your printer back afterwards.
+3. **Paused** (`ResumePrinter`). Open your printer, click Open print queue, then Printer > Pause printing. **Check again**: it says the printer is paused. **Carry on printing**, say yes to Windows, and it says "Fixed".
+4. **Use printer offline** (`UsePrinterOnline`). In the same print queue window, tick Printer > Use printer offline. **Check again**: it says it's set to work offline. **Use it online**, say yes to Windows, and the tick goes.
+5. **A stuck document** (`ClearPrintQueue`). Pause the printer, print a page from Notepad, and wait ten minutes. **Check again**: it says documents are stuck, and the button says every waiting document will be deleted. Click it, say yes, and the print queue is empty. Carry on printing afterwards if it's still paused.
+6. **Switched off.** Switch a Wi-Fi printer off at the wall and **Check again**: it says the printer isn't answering, with what to try. A USB printer switched off shows as fine or offline, depending on the printer: note which.
+7. **Print service stopped** (`RestartPrintService`). Open Services, find Print Spooler and click Stop. **Check again**: Windows' print service says "Needs fixing", and nothing else is checked. **Restart it**, say yes, and it says "Fixed".
+8. **No printer.** On a PC with no printer set up, it says only file printers are there and explains how to add one.
+9. **Save details for support.** Save the file and open it in Notepad: it lists the printers, and a printer shared from another PC is shown as "PC 1" rather than that PC's name. No document names appear.
+10. **Test page with no printer.** On a PC with only Print to PDF, **Print a test page** says there's no printer to send one to.
+
+## Version 0.3 (phase 3): Wi-Fi and internet
+
+No Wi-Fi or internet now opens too. A laptop with Wi-Fi is best. Some steps cut the connection, so have this page open on a phone. Before you start, open Settings > Network & internet next to AM Fix It.
+
+1. **All fine.** On a working connection, choose **No Wi-Fi or internet**. Every line says "Looks fine", the Wi-Fi line gives the number of bars, and The internet says it was reached. It takes no more than about half a minute.
+2. **Wi-Fi switched off** (`TurnOnWifi`). Click the Wi-Fi button in the taskbar to switch it off. **Check again**: Wi-Fi says "Needs fixing". **Switch Wi-Fi on**: it comes on, with no permission box. Windows may take a moment to join your network, so if it says the change didn't help yet, wait ten seconds and **Check again**. Then turn Wi-Fi off and on with airplane mode instead and check the same.
+3. **Undo.** After step 2, **Undo** switches Wi-Fi off again. Switch it back on yourself.
+4. **Not joined.** Click Wi-Fi in the taskbar and disconnect from your network. **Check again**: it says Wi-Fi isn't joined, with what to do. **Show Wi-Fi networks** opens the list. Join again.
+5. **Adapter switched off** (`SwitchOnDevice`). Open Settings > Network & internet > Advanced network settings and click Disable next to Wi-Fi. **Check again**: it names the adapter and says it's switched off. **Switch it on**, say yes to Windows, and it says "Fixed" once Wi-Fi joins.
+6. **Wi-Fi service stopped** (`RestartWifiService`). Open Services, find WLAN AutoConfig and click Stop. **Check again**: Windows' Wi-Fi service says "Needs fixing". **Restart it**, say yes, and Wi-Fi joins again.
+7. **Router switched off.** Switch the router off at the wall. **Check again**: Wi-Fi isn't joined, or on a cable the cable line says nothing is plugged in. Switch it back on.
+8. **No internet past the router.** Unplug the router's phone or fibre cable, leaving it on. **Check again** after a minute: Your router says "Looks fine" and The internet says "Needs fixing" with what to try.
+9. **A broken proxy** (`TurnOffProxy`). In Settings > Network & internet > Proxy, under Use a proxy server, click Set up, switch it on, type `127.0.0.1` and port `9`, and save. **Check again**: Proxy server says "Needs fixing". **Stop using it** turns it off and web pages load. **Undo** puts it back, so turn it off again yourself.
+10. **Website names** (`ForgetSavedAddresses`). This is hard to cause on purpose. On a working connection, look for the line in the log after any check that says "names yes". If you ever see Looking up websites say "Needs fixing", click **Look them up again** and note whether it helped.
+11. **New address** (`RenewAddress`). Also hard to cause. If you ever see Network address say "Needs fixing", click **Ask again**, say yes to Windows, and note whether it helped. The log says "Asked the router for a new address".
+12. **Hotel or café Wi-Fi.** If you're on a network with a sign-in page, The internet says "Worth a look". **Open the sign-in page** brings it up.
+13. **Get Help with no internet.** With the internet cut as in step 8, open Windows' own Get Help app and search for "network troubleshooter". Note what it does, because Windows' own fix for no internet needs the internet. AM Fix It should still work.
+14. **Save details for support.** Save the file and open it in Notepad: it lists the adapters by make and model. Your Wi-Fi network's name, its password and your addresses aren't anywhere in it.

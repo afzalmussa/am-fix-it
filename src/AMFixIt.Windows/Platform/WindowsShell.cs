@@ -21,11 +21,13 @@ public sealed class WindowsShell(IAppLog log) : IShell
 
     public void OpenSettings(string address)
     {
-        if (address.StartsWith("ms-settings:", StringComparison.OrdinalIgnoreCase))
+        if (address.StartsWith("ms-settings:", StringComparison.OrdinalIgnoreCase) || address.Equals("ms-availablenetworks:", StringComparison.OrdinalIgnoreCase))
         {
             Start(address);
         }
     }
+
+    public void OpenSignInPage() => Start("http://www.msftconnecttest.com/redirect");
 
     public void OpenDeviceManager() => Start(InSystem("devmgmt.msc"));
 

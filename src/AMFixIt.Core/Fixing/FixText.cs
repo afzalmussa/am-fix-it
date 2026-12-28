@@ -22,6 +22,31 @@ public static class FixText
 
     public const string FixHeading = "Fix this?";
 
+    /// <param name="tryIt">What to do to make sure, such as "Play a test sound to make sure you can hear it."</param>
+    public static string Summary(IReadOnlyList<Finding> found, string tryIt)
+    {
+        var toFix = found.Count(f => f.State == CheckState.Problem);
+        var toLook = found.Count(f => f.State == CheckState.WorthALook);
+        var cantTell = found.Count(f => f.State == CheckState.CantTell);
+        return (toFix, toLook, cantTell) switch
+        {
+            (0, 0, 0) => "Nothing wrong found in the things we checked. " + tryIt,
+            (0, 0, _) => "Nothing wrong found, but some things couldn't be checked. " + tryIt,
+            (0, _, _) => Things(toLook) + " worth a look. Each one says what it means.",
+            _ => Things(toFix) + " to fix. Click Fix next to each one, starting at the top.",
+        };
+    }
+
+    private static string Things(int count) => count == 1 ? "1 thing" : $"{count} things";
+
+    public const string Undone = "Put back as it was.";
+
+    public const string UndoFailed = "Windows didn't put it back. If it was a program's sound, the program may have closed.";
+
+    public const string Undo = "Undo";
+
+    public const string ActionFailed = "That didn't work. The details are in the log.";
+
     public static string StateText(CheckState state) => state switch
     {
         CheckState.Fine => "Looks fine",
@@ -49,7 +74,7 @@ public static class FixText
     public const string SaveDetailsHeading = "Save details for support";
 
     public static string Saved(string file) =>
-        $"Saved {file}. It lists what AM Fix It read about your sound, with nothing personal in it. If the app got something wrong, attach it to an email to {SupportEmail}.";
+        $"Saved {file}. It lists what AM Fix It read from Windows, with nothing personal in it. If the app got something wrong, attach it to an email to {SupportEmail}.";
 
     public const string SaveFailed = "The file couldn't be saved there. Try your Documents folder.";
 

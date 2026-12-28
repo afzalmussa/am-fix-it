@@ -8,12 +8,12 @@ using Xunit.Abstractions;
 namespace AMFixIt.UI.Tests;
 
 /// <summary>
-/// Talks to the real Windows on the build machine. Only runs when AMFIXIT_REAL_SOUND is set: to "read" to only read, or
+/// Talks to the real Windows on the build machine. Only runs when AMFIXIT_REAL is set: to "read" to only read, or
 /// to the path of a published AMFixIt.exe to also restart the sound services through the part with permission.
 /// </summary>
 public class RealSoundTests(ITestOutputHelper output)
 {
-    private static readonly string? Setting = Environment.GetEnvironmentVariable("AMFIXIT_REAL_SOUND");
+    private static readonly string? Setting = Environment.GetEnvironmentVariable("AMFIXIT_REAL");
 
     [Fact]
     public async Task Windows_answers_about_sound()

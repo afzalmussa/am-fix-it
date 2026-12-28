@@ -1,0 +1,60 @@
+namespace AMFixIt.Core.Fixing;
+
+/// <summary>How one check came out.</summary>
+public enum CheckState
+{
+    /// <summary>Nothing wrong here.</summary>
+    Fine,
+
+    /// <summary>Found a cause. Usually there's a fix to go with it.</summary>
+    Problem,
+
+    /// <summary>
+    /// Worth a look, but it might be how the person wants it, such as sound going to a TV on purpose. Never counts as
+    /// a problem on its own.
+    /// </summary>
+    WorthALook,
+
+    /// <summary>Windows didn't answer, so the app can't say either way. Never shown as fine.</summary>
+    CantTell,
+}
+
+/// <summary>What one check found, in the person's words.</summary>
+/// <param name="Id">The same check always has the same id, so after a fix the app can find it again and see whether it passed.</param>
+/// <param name="HandOff">What to try next when the app can't fix it itself.</param>
+public sealed record Finding(string Id, CheckState State, string Title, string Detail, FixOffer? Fix = null, string? HandOff = null)
+{
+    public bool NeedsAttention => State is CheckState.Problem or CheckState.WorthALook;
+}
+
+/// <summary>Every kind of change the app knows how to make. Nothing outside this list can ever be done.</summary>
+public enum FixKind
+{
+    /// <summary>Send sound to a different output. Can be undone.</summary>
+    ChooseOutput,
+
+    /// <summary>Unmute an output and, if it's almost silent, turn it up. Can be undone.</summary>
+    TurnUpOutput,
+
+    /// <summary>Unmute one program and, if it's almost silent, turn it up. Can be undone.</summary>
+    TurnUpApp,
+
+    /// <summary>Switch back on an output that was switched off in Windows' sound settings. Can be undone.</summary>
+    SwitchOnOutput,
+
+    /// <summary>Switch back on a sound card that was switched off in Device Manager. Needs permission.</summary>
+    SwitchOnDevice,
+
+    /// <summary>Restart Windows' two sound services. Needs permission.</summary>
+    RestartSoundService,
+}
+
+/// <summary>A fix the app can make, and exactly what it will change.</summary>
+/// <param name="Target">Which output, program or device. Never a command or a file.</param>
+/// <param name="WhatChanges">Shown in the question before anything changes.</param>
+/// <param name="NeedsPermission">Windows will ask the person for permission, because it needs administrator rights.</param>
+public sealed record FixOffer(FixKind Kind, string? Target, string ButtonText, string WhatChanges, bool NeedsPermission = false)
+{
+    /// <summary>For a program's sound: which output it plays on.</summary>
+    public string? Output { get; init; }
+}

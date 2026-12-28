@@ -1,0 +1,59 @@
+<p align="center">
+  <img src="assets/am-logo-wide.png" alt="AM Software: fixed, set up and kept safe" width="480">
+</p>
+
+# AM Fix It
+
+AM Fix It finds out why something on a Windows PC isn't working and fixes what Windows itself can fix: no sound, a printer that won't print, no Wi-Fi or internet, and a camera that doesn't work. It's made by [AM Software](https://www.amsoftware.uk), a small computer repair business.
+
+**[Download AMFixIt.exe](https://github.com/afzalmussa/am-fix-it/releases/latest/download/AMFixIt.exe)**, the latest version. There's nothing to install.
+
+Version 0.1 does sound. Printer, Wi-Fi and camera follow.
+
+## How it works
+
+Choose the problem. AM Fix It checks the likely causes one at a time and gives each one an answer:
+
+| Answer | What it means |
+| --- | --- |
+| Needs fixing | It found a cause. There's usually a **Fix** button, or steps to try |
+| Worth a look | Something that might be on purpose, such as sound going to a TV |
+| Couldn't check | Windows didn't answer, so AM Fix It won't guess |
+| Looks fine | Nothing wrong here |
+
+Nothing changes until you click **Fix** and say yes. After each fix AM Fix It checks again, and it only says "Fixed" when that check passes. Most fixes can be undone with **Undo**. A few need administrator rights, and then Windows asks for your permission first.
+
+When the fault isn't in Windows, such as speakers that are switched off at the wall, AM Fix It says what to try instead.
+
+## No sound
+
+AM Fix It checks Windows' sound service, the sound devices in Device Manager, which speakers or headphones are there, where sound is going, the volume, and each program's own volume in the volume mixer. **Play a test sound** plays a short sound so you can hear whether it works.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Use (speakers or headphones) | Sends all sound there, for example away from a monitor with no speakers | Yes |
+| Turn it up | Unmutes, and sets a very quiet volume to half way | Yes |
+| Turn up a program | Unmutes one program in the volume mixer | Yes |
+| Switch an output on | Switches back on speakers that were switched off in Sound settings | Yes |
+| Switch a device on | Switches a sound card back on in Device Manager. Windows asks for permission | No |
+| Restart Windows' sound service | Windows asks for permission | No |
+
+## What AM Fix It never does
+
+It never uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
+
+## If it gets something wrong
+
+**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
+
+## Is it safe to use?
+
+AM Fix It opens as you, not as administrator. It only asks Windows for permission for the fixes listed above, and the part that has permission only accepts those fixes. Everything it does is written to a log, which **View log** opens.
+
+## Building it
+
+You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, and [docs/design.md](docs/design.md) explains the decisions.
+
+## Licence
+
+Free to use. The source code is under the PolyForm Noncommercial License 1.0.0, with extra permission to use the official releases for any purpose. See [LICENSE](LICENSE).

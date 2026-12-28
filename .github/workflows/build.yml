@@ -1,0 +1,99 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows build, all tests and app download
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore AMFixIt.sln
+
+      - name: Build
+        run: dotnet build AMFixIt.sln -c Release --no-restore
+
+      - name: Test
+        env:
+          AMFIXIT_PICTURES: ${{ github.workspace }}/TestResults/pictures
+        # The GitHubActions logger shows each failed test as an annotation on the pull request.
+        run: dotnet test AMFixIt.sln -c Release --no-build --logger trx --logger GitHubActions --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results
+          path: TestResults
+          if-no-files-found: ignore
+
+      - name: Publish single-file app
+        run: dotnet publish src/AMFixIt -c Release -o publish
+
+      # Download this from the run's Summary page to try a build without installing anything.
+      - name: Upload AMFixIt.exe
+        uses: actions/upload-artifact@v6
+        with:
+          name: AMFixIt-exe
+          path: publish/AMFixIt.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      # Reads this machine's sound settings through Windows' own interfaces, to show they still answer.
+      - name: Read this machine's sound settings
+        env:
+          AMFIXIT_REAL_SOUND: read
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --no-build --filter "FullyQualifiedName~RealSoundTests" --logger "console;verbosity=detailed"
+
+  windows-11:
+    # Windows 11 as people have it at home, where the sound services are switched on. Reads the sound settings, then
+    # restarts the sound services through the part of the app that has permission, the same way the Fix button does.
+    # Not a blocker, because the machine may have no sound device at all.
+    name: Sound fixes on Windows 11
+    runs-on: windows-11-arm
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Publish single-file app
+        run: dotnet publish src/AMFixIt -c Release -o publish
+
+      - name: Try it for real
+        env:
+          AMFIXIT_REAL_SOUND: ${{ github.workspace }}\publish\AMFixIt.exe
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --filter "FullyQualifiedName~RealSoundTests" --logger "console;verbosity=detailed"
+
+  core-on-linux:
+    # Proves AMFixIt.Core stays free of Windows-only code.
+    name: Core tests on Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Test Core
+        run: dotnet test tests/AMFixIt.Tests -c Release --logger GitHubActions

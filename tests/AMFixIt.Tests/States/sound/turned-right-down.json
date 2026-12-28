@@ -1,0 +1,13 @@
+{
+  "app": "AM Fix It",
+  "version": "0.1.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T11:00:00+00:00",
+  "problem": "sound",
+  "note": "Volume turned right down and Windows not saying whether the service runs.",
+  "sound": { "outputs": [ { "id": "{0.0.0.00000000}.{a1}", "name": "Speakers (Realtek(R) Audio)", "kind": "Speakers", "state": "Active", "isDefault": true, "volume": 0.02, "muted": false } ], "cards": [ { "instanceId": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0256&SUBSYS_10280A2E&REV_1000\\4&2D5F1A5&0&0001", "name": "Realtek(R) Audio", "problemCode": 0 } ], "apps": [], "service": "Unknown" },
+  "found": [
+    { "id": "sound.service", "state": "CantTell" }, { "id": "sound.devices", "state": "Fine" }, { "id": "sound.outputs", "state": "Fine" },
+    { "id": "sound.default", "state": "Fine" }, { "id": "sound.volume", "state": "Problem", "fix": "TurnUpOutput" }, { "id": "sound.apps", "state": "Fine" }
+  ]
+}

@@ -1,0 +1,77 @@
+<Window x:Class="AMFixIt.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AMFixIt.ViewModels"
+        xmlns:views="clr-namespace:AMFixIt.Views"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="AM Fix It"
+        Icon="pack://application:,,,/AMFixIt;component/Assets/am-icon-white-edge.ico"
+        Style="{StaticResource AppWindowStyle}"
+        Width="1040" Height="780" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        SourceInitialized="Window_SourceInitialized">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header: logo, name, what the app is for and the licence. -->
+        <Border Grid.Row="0" Background="{StaticResource DarkBrush}" Padding="24,14">
+            <DockPanel>
+                <DockPanel VerticalAlignment="Center">
+                    <Image DockPanel.Dock="Left" Source="pack://application:,,,/AMFixIt;component/Assets/am-icon-on-dark.png"
+                           Width="52" Height="52" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality"
+                           AutomationProperties.Name="AM Software logo" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ProductName}" FontFamily="{StaticResource HeadingFont}"
+                                   FontWeight="Bold" FontSize="24" Foreground="{StaticResource OnDarkTextBrush}" />
+                        <TextBlock Text="{Binding Tagline}" FontSize="15"
+                                   Foreground="{StaticResource OnDarkMutedTextBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Only shown when started with dry-run. -->
+        <Border Grid.Row="1" Background="{StaticResource WarningBackgroundBrush}"
+                BorderBrush="{StaticResource WarningBorderBrush}" BorderThickness="0,0,0,2" Padding="24,10"
+                Visibility="{Binding IsDryRun, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Style="{StaticResource BodyText}" FontWeight="SemiBold"
+                       Text="Test mode is on. The app will check everything and show what it would fix, but nothing will be changed." />
+        </Border>
+
+        <Grid Grid.Row="2">
+            <views:PickerView Visibility="{Binding IsPicking, Converter={StaticResource BoolToVisibility}}" />
+            <ContentControl Content="{Binding Page}" Focusable="False">
+                <ContentControl.Resources>
+                    <DataTemplate DataType="{x:Type vm:SoundViewModel}">
+                        <views:SoundView />
+                    </DataTemplate>
+                </ContentControl.Resources>
+            </ContentControl>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="4" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0" Padding="24,8">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="AM Software, " FontSize="15" VerticalAlignment="Center" />
+                    <Button Content="amsoftware.uk" Style="{StaticResource LinkButton}" Command="{Binding OpenWebsiteCommand}" Padding="0,6" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="View log" Style="{StaticResource LinkButton}" Command="{Binding ViewLogCommand}" Margin="0,0,16,0" />
+                    <TextBlock Text="{Binding VersionText}" Style="{StaticResource MutedText}" FontSize="14" VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

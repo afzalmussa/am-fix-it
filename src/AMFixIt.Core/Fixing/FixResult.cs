@@ -38,4 +38,7 @@ public sealed record UndoStep(FixKind Kind, string Target, string Description, D
 
     /// <summary>For a program's sound: which output it plays on.</summary>
     public string? Output { get; init; }
+
+    /// <summary>For choosing a printer: the one documents went to before.</summary>
+    public string? PreviousPrinter { get; init; }
 }

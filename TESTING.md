@@ -11,7 +11,7 @@ Each fault below can be caused on purpose on any PC, whatever its hardware. Caus
 Before you start, open Settings > System > Sound next to AM Fix It.
 
 1. **Opens without asking for administrator permission.** Double-click `AMFixIt.exe`. You may see the blue SmartScreen box (More info, Run anyway). You shouldn't see the "allow this app to make changes" box.
-2. **The first screen** lists No sound, Printer won't print, No Wi-Fi or internet and Camera not working. Only No sound opens. The others say "Not ready yet".
+2. **The first screen** lists No sound, Printer won't print, No Wi-Fi or internet and Camera not working. The ones not built yet say "Not ready yet".
 3. **All fine.** With sound working, choose **No sound**. Every line says "Looks fine". **Play a test sound**: you hear two notes and it asks whether you heard them. Answer **No** and it explains what to try.
 4. **Muted** (`TurnUpOutput`). Mute with the keyboard or the taskbar. **Check again**: Volume says "Needs fixing". Click **Turn it up**, say yes. It unmutes and says "Fixed". **Undo** mutes it again.
 5. **Too quiet** (`TurnUpOutput`). Set the volume to 1 or 2. It finds it, and **Turn it up** sets it to 50. **Undo** puts it back.
@@ -28,3 +28,18 @@ Before you start, open Settings > System > Sound next to AM Fix It.
 16. **Log.** **View log** has a line for every check and every fix.
 
 Note anything that looks wrong, with what Sound settings showed at the time.
+
+## Version 0.2 (phase 2): printer
+
+Printer won't print now opens from the first screen too. Before you start, open Settings > Bluetooth & devices > Printers & scanners next to AM Fix It. Steps 1 to 6 need a real printer, plugged in or on Wi-Fi. Steps 7 to 10 work on any PC.
+
+1. **All fine.** With your printer working and chosen in Windows, choose **Printer won't print**. Every line says "Looks fine", and the last one names your printer. **Print a test page**: a page comes out, and the screen says it was sent.
+2. **Print to PDF chosen** (`ChoosePrinter`). In Printers & scanners, turn off "Let Windows manage my default printer", open Microsoft Print to PDF and click Set as default. **Check again**: Where documents go says "Worth a look" and names your real printer. **Use** switches to it. **Undo** switches back to Print to PDF, so set your printer back afterwards.
+3. **Paused** (`ResumePrinter`). Open your printer, click Open print queue, then Printer > Pause printing. **Check again**: it says the printer is paused. **Carry on printing**, say yes to Windows, and it says "Fixed".
+4. **Use printer offline** (`UsePrinterOnline`). In the same print queue window, tick Printer > Use printer offline. **Check again**: it says it's set to work offline. **Use it online**, say yes to Windows, and the tick goes.
+5. **A stuck document** (`ClearPrintQueue`). Pause the printer, print a page from Notepad, and wait ten minutes. **Check again**: it says documents are stuck, and the button says every waiting document will be deleted. Click it, say yes, and the print queue is empty. Carry on printing afterwards if it's still paused.
+6. **Switched off.** Switch a Wi-Fi printer off at the wall and **Check again**: it says the printer isn't answering, with what to try. A USB printer switched off shows as fine or offline, depending on the printer: note which.
+7. **Print service stopped** (`RestartPrintService`). Open Services, find Print Spooler and click Stop. **Check again**: Windows' print service says "Needs fixing", and nothing else is checked. **Restart it**, say yes, and it says "Fixed".
+8. **No printer.** On a PC with no printer set up, it says only file printers are there and explains how to add one.
+9. **Save details for support.** Save the file and open it in Notepad: it lists the printers, and a printer shared from another PC is shown as "PC 1" rather than that PC's name. No document names appear.
+10. **Test page with no printer.** On a PC with only Print to PDF, **Print a test page** says there's no printer to send one to.

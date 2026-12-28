@@ -24,7 +24,7 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:ProblemViewModel}">
+                        <DataTemplate DataType="{x:Type vm:ProblemTileViewModel}">
                             <Button Command="{Binding Open}" Margin="0,0,16,16" Padding="0" HorizontalContentAlignment="Stretch"
                                     Style="{StaticResource TileButton}" AutomationProperties.Name="{Binding Title}">
                                 <StackPanel Margin="24,20">

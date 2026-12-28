@@ -52,8 +52,8 @@
             <views:PickerView Visibility="{Binding IsPicking, Converter={StaticResource BoolToVisibility}}" />
             <ContentControl Content="{Binding Page}" Focusable="False">
                 <ContentControl.Resources>
-                    <DataTemplate DataType="{x:Type vm:SoundViewModel}">
-                        <views:SoundView />
+                    <DataTemplate DataType="{x:Type vm:ProblemViewModel}">
+                        <views:ProblemView />
                     </DataTemplate>
                 </ContentControl.Resources>
             </ContentControl>

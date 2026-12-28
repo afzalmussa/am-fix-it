@@ -1,0 +1,49 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Print to PDF chosen, two real printers: offers the one with a document waiting.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": true,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "HP DeskJet 2720e series",
+        "port": "USB001",
+        "isDefault": false,
+        "driver": "HP DeskJet 2700 series PCL-3"
+      },
+      {
+        "name": "Canon TS5150 series",
+        "port": "network port",
+        "isDefault": false,
+        "driver": "Canon TS5100 series",
+        "hasNetworkAddress": true,
+        "answers": true,
+        "waiting": 1
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "WorthALook",
+      "fix": "ChoosePrinter"
+    }
+  ]
+}

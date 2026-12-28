@@ -15,5 +15,6 @@ public interface IPermissionHelper
 /// <summary>The fixes that can be done with permission. Anything else is refused, whoever asks.</summary>
 public static class PermissionRules
 {
-    public static bool IsAllowed(FixKind kind) => kind is FixKind.SwitchOnDevice or FixKind.RestartSoundService;
+    public static bool IsAllowed(FixKind kind) => kind is FixKind.SwitchOnDevice or FixKind.RestartSoundService
+        or FixKind.ResumePrinter or FixKind.UsePrinterOnline or FixKind.ClearPrintQueue or FixKind.RestartPrintService;
 }

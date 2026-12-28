@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Logging;
+using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
 
 namespace AMFixIt.Windows.Fixing;
@@ -19,8 +20,107 @@ internal sealed partial class FixesWithPermission(IAppLog log)
     {
         { Kind: FixKind.RestartSoundService } => RestartSound(),
         { Kind: FixKind.SwitchOnDevice, Target: { } id } => SwitchOn(id, "MEDIA"),
+        { Kind: FixKind.RestartPrintService } => RestartPrinting(clearQueue: false),
+        { Kind: FixKind.ClearPrintQueue } => RestartPrinting(clearQueue: true),
+        { Kind: FixKind.ResumePrinter, Target: { } name } => WithPrinter(name, printer => Number(printer.InvokeMethod("Resume", null)) == 0, "Carried on printing"),
+        { Kind: FixKind.UsePrinterOnline, Target: { } name } => WithPrinter(name, printer =>
+        {
+            printer["WorkOffline"] = false;
+            printer.Put();
+            return true;
+        }, "Turned off offline mode"),
         _ => FixOutcome.Failed,
     };
+
+    /// <summary>
+    /// Restarts the print service, deleting what's waiting first if asked. Every document is in Windows' spool folder
+    /// while the service is stopped, so deleting those files is the only way to clear a document that won't cancel.
+    /// </summary>
+    private FixOutcome RestartPrinting(bool clearQueue)
+    {
+        using var service = new ServiceController(WindowsPrinterSystem.PrintService);
+        try
+        {
+            Stop(service);
+            if (clearQueue)
+            {
+                var deleted = 0;
+                foreach (var file in Directory.EnumerateFiles(SpoolFolder()).Where(f => Path.GetExtension(f).ToUpperInvariant() is ".SPL" or ".SHD"))
+                {
+                    try
+                    {
+                        File.Delete(file);
+                        deleted++;
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        log.Warning("Couldn't delete one waiting document.", ex);
+                    }
+                }
+
+                log.Info($"Deleted {deleted} files of waiting documents.");
+            }
+
+            Start(service);
+            log.Info("Restarted the print service.");
+            return FixOutcome.Done;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ServiceProcess.TimeoutException or System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException)
+        {
+            log.Error("Couldn't restart the print service.", ex);
+
+            // Whatever happened, printing mustn't be left switched off.
+            try
+            {
+                Start(service);
+            }
+            catch (Exception again) when (again is InvalidOperationException or System.ServiceProcess.TimeoutException or System.ComponentModel.Win32Exception)
+            {
+                log.Error("The print service didn't start again.", again);
+            }
+
+            return FixOutcome.Failed;
+        }
+    }
+
+    /// <summary>The folder Windows keeps waiting documents in. Never anything the request names.</summary>
+    private static string SpoolFolder() => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "spool", "PRINTERS");
+
+    /// <summary>Finds the printer by reading every printer's name, so a name sent from the other copy can't change the query.</summary>
+    private FixOutcome WithPrinter(string name, Func<ManagementObject, bool> change, string done)
+    {
+        try
+        {
+            using var search = new ManagementObjectSearcher("SELECT * FROM Win32_Printer");
+            foreach (var printer in search.Get().Cast<ManagementObject>())
+            {
+                using (printer)
+                {
+                    if (string.Equals(printer["Name"] as string, name, StringComparison.Ordinal))
+                    {
+                        if (!change(printer))
+                        {
+                            log.Error("Windows wouldn't change the printer.");
+                            return FixOutcome.Failed;
+                        }
+
+                        log.Info($"{done}.");
+                        return FixOutcome.Done;
+                    }
+                }
+            }
+
+            log.Error("Refused: that printer isn't on this PC.");
+            return FixOutcome.Failed;
+        }
+        catch (Exception ex) when (ex is ManagementException or COMException or UnauthorizedAccessException)
+        {
+            log.Error("Couldn't change the printer.", ex);
+            return FixOutcome.Failed;
+        }
+    }
+
+    private static long Number(object? value) => value is IConvertible number ? number.ToInt64(null) : -1;
 
     private FixOutcome RestartSound()
     {

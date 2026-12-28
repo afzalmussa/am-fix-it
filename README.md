@@ -8,7 +8,7 @@ AM Fix It finds out why something on a Windows PC isn't working and fixes what W
 
 **[Download AMFixIt.exe](https://github.com/afzalmussa/am-fix-it/releases/latest/download/AMFixIt.exe)**, the latest version. There's nothing to install.
 
-Version 0.1 does sound. Printer, Wi-Fi and camera follow.
+Version 0.2 does sound and printers. Wi-Fi and camera follow.
 
 ## How it works
 
@@ -38,13 +38,27 @@ AM Fix It checks Windows' sound service, the sound devices in Device Manager, wh
 | Switch a device on | Switches a sound card back on in Device Manager. Windows asks for permission | No |
 | Restart Windows' sound service | Windows asks for permission | No |
 
+## Printer won't print
+
+AM Fix It checks Windows' print service, which printers are set up, which one documents go to, and whether that printer is paused, set to work offline, reporting a problem such as no paper, answering on the network, or holding stuck documents. **Print a test page** sends Windows' own test page to it. It counts the documents waiting but never reads their names.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Use (a printer) | Makes it the one documents go to, for example instead of Microsoft Print to PDF | Yes |
+| Carry on printing | Un-pauses a printer that was paused in Windows. Windows asks for permission | No |
+| Use it online | Unticks "Use printer offline". Windows asks for permission | No |
+| Clear the queue | Deletes every document waiting to print and restarts the print service. Windows asks for permission | No |
+| Restart Windows' print service | Windows asks for permission | No |
+
+Paper, ink, jams and open covers can't be fixed from Windows, so AM Fix It says what to do with the printer itself.
+
 ## What AM Fix It never does
 
 It never uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
 
 ## If it gets something wrong
 
-**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
+**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on, and a printer shared from another PC is saved as "PC 1" rather than that PC's name. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
 
 ## Is it safe to use?
 

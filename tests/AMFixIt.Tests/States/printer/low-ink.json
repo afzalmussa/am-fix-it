@@ -1,0 +1,44 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Low on ink: worth a look, not a problem yet.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": false,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "HP DeskJet 2720e series",
+        "port": "USB001",
+        "isDefault": true,
+        "driver": "HP DeskJet 2700 series PCL-3",
+        "error": "LowInk"
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.error",
+      "state": "WorthALook"
+    }
+  ]
+}

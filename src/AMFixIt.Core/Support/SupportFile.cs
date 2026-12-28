@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 
 namespace AMFixIt.Core.Support;
@@ -11,14 +12,17 @@ namespace AMFixIt.Core.Support;
 /// Nothing personal goes in: no user names, no network or document names, and Bluetooth devices, which people often name
 /// after themselves, become "Bluetooth device 1" and so on.
 /// </summary>
-public sealed record SupportFile(string App, string Version, string Windows, DateTimeOffset Saved, string Problem)
+public sealed partial record SupportFile(string App, string Version, string Windows, DateTimeOffset Saved, string Problem)
 {
     public const string SoundProblem = "sound";
+    public const string PrinterProblem = "printer";
 
     /// <summary>A line about the PC, written by whoever turns the file into a test. The app leaves it empty.</summary>
     public string? Note { get; init; }
 
     public SoundState? Sound { get; init; }
+
+    public PrinterState? Printer { get; init; }
 
     /// <summary>What the app made of it, so whoever reads the file can see what it said.</summary>
     public IReadOnlyList<SupportFinding>? Found { get; init; }
@@ -36,6 +40,13 @@ public sealed record SupportFile(string App, string Version, string Windows, Dat
         {
             Sound = Anonymise(state),
             Found = SoundChecker.Check(Anonymise(state)).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
+        };
+
+    public static SupportFile ForPrinter(PrinterState state, string version, string windows, DateTimeOffset saved) =>
+        new("AM Fix It", version, windows, saved, PrinterProblem)
+        {
+            Printer = Anonymise(state),
+            Found = PrinterChecker.Check(Anonymise(state)).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
         };
 
     public string Write() => JsonSerializer.Serialize(this, Options);
@@ -67,6 +78,40 @@ public sealed record SupportFile(string App, string Version, string Windows, Dat
             Outputs = state.Outputs.Select(o => o with { Name = Name(o.Name) }).ToList(),
             Cards = state.Cards.Select(c => c with { Name = Name(c.Name) }).ToList(),
         };
+    }
+}
+
+public sealed partial record SupportFile
+{
+    /// <summary>
+    /// Shared printers are named after the PC they're on, which is often named after a person, and network ports carry the
+    /// home network's addresses. Both go. The printer's own name stays, since it's usually the maker and model.
+    /// </summary>
+    internal static PrinterState Anonymise(PrinterState state)
+    {
+        var servers = state.Printers.Select(p => ServerOf(p.Name)).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        string Name(string name) => ServerOf(name) is { } server
+            ? $@"\\PC {servers.FindIndex(s => s.Equals(server, StringComparison.OrdinalIgnoreCase)) + 1}" + name[(2 + server.Length)..]
+            : name;
+        return state with
+        {
+            Printers = state.Printers.Select(p => p with
+            {
+                Name = Name(p.Name),
+                Port = p.HasNetworkAddress || ServerOf(p.Name) is not null ? "network port" : p.Port,
+            }).ToList(),
+        };
+    }
+
+    private static string? ServerOf(string name)
+    {
+        if (!name.StartsWith(@"\\", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var end = name.IndexOf('\\', 2);
+        return end > 2 ? name[2..end] : null;
     }
 }
 

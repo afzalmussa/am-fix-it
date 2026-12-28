@@ -80,6 +80,6 @@ public class HelperLinkTests
     {
         var allowed = Enum.GetValues<FixKind>().Where(PermissionRules.IsAllowed);
 
-        Assert.Equal([FixKind.SwitchOnDevice, FixKind.RestartSoundService, FixKind.ResumePrinter, FixKind.UsePrinterOnline, FixKind.ClearPrintQueue, FixKind.RestartPrintService], allowed);
+        Assert.Equal([FixKind.SwitchOnDevice, FixKind.RestartSoundService, FixKind.ResumePrinter, FixKind.UsePrinterOnline, FixKind.ClearPrintQueue, FixKind.RestartPrintService, FixKind.RestartWifiService, FixKind.RenewAddress], allowed);
     }
 }

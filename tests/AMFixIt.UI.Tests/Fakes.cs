@@ -39,6 +39,8 @@ internal sealed class FakeShell : IShell
     public void OpenSettings(string address) => Opened.Add(address);
 
     public void OpenDeviceManager() => Opened.Add("Device Manager");
+
+    public void OpenSignInPage() => Opened.Add("sign-in page");
 }
 
 internal sealed class FakeDialogs : IDialogService

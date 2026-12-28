@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Logging;
+using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
 
@@ -19,7 +20,9 @@ internal sealed partial class FixesWithPermission(IAppLog log)
     public FixOutcome Run(PermissionRequest request) => request switch
     {
         { Kind: FixKind.RestartSoundService } => RestartSound(),
-        { Kind: FixKind.SwitchOnDevice, Target: { } id } => SwitchOn(id, "MEDIA"),
+        { Kind: FixKind.SwitchOnDevice, Target: { } id } => SwitchOn(id),
+        { Kind: FixKind.RestartWifiService } => RestartWifi(),
+        { Kind: FixKind.RenewAddress, Target: { } id } => Renew(id),
         { Kind: FixKind.RestartPrintService } => RestartPrinting(clearQueue: false),
         { Kind: FixKind.ClearPrintQueue } => RestartPrinting(clearQueue: true),
         { Kind: FixKind.ResumePrinter, Target: { } name } => WithPrinter(name, printer => Number(printer.InvokeMethod("Resume", null)) == 0, "Carried on printing"),
@@ -163,11 +166,69 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         }
     }
 
-    private FixOutcome SwitchOn(string id, string deviceClass)
+    /// <summary>Only these kinds of device can be switched on: sound, network and camera.</summary>
+    private static readonly string[] DeviceClasses = ["MEDIA", "Net", "Camera", "Image"];
+
+    private FixOutcome RestartWifi()
     {
-        if (!IsDevice(id, deviceClass))
+        using var service = new ServiceController(WindowsNetSystem.WifiService);
+        try
         {
-            log.Error($"Refused to switch on {id}: it isn't a {deviceClass} device on this PC.");
+            Stop(service);
+            Start(service);
+            log.Info("Restarted the Wi-Fi service.");
+            return FixOutcome.Done;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ServiceProcess.TimeoutException or System.ComponentModel.Win32Exception)
+        {
+            log.Error("Couldn't restart the Wi-Fi service.", ex);
+            return FixOutcome.Failed;
+        }
+    }
+
+    /// <summary>Asks the router for a new address for one connection, found by reading every connection's id and comparing.</summary>
+    private FixOutcome Renew(string id)
+    {
+        try
+        {
+            using var search = new ManagementObjectSearcher("SELECT SettingID, DHCPEnabled FROM Win32_NetworkAdapterConfiguration");
+            foreach (var connection in search.Get().Cast<ManagementObject>())
+            {
+                using (connection)
+                {
+                    if (!string.Equals(connection["SettingID"] as string, id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    if (connection["DHCPEnabled"] is not true)
+                    {
+                        log.Error("Refused: that connection's address was typed in, so there's nothing to ask the router for.");
+                        return FixOutcome.Failed;
+                    }
+
+                    // 0 is done. Windows may still be waiting for the router, which checking again will show.
+                    var result = Number(connection.InvokeMethod("RenewDHCPLease", null));
+                    log.Info($"Asked the router for a new address (result {result}).");
+                    return result == 0 ? FixOutcome.Done : FixOutcome.Failed;
+                }
+            }
+
+            log.Error("Refused: that connection isn't on this PC.");
+            return FixOutcome.Failed;
+        }
+        catch (Exception ex) when (ex is ManagementException or COMException or UnauthorizedAccessException)
+        {
+            log.Error("Couldn't ask for a new address.", ex);
+            return FixOutcome.Failed;
+        }
+    }
+
+    private FixOutcome SwitchOn(string id)
+    {
+        if (!IsDevice(id))
+        {
+            log.Error($"Refused to switch on {id}: it isn't a sound, network or camera device on this PC.");
             return FixOutcome.Failed;
         }
 
@@ -183,7 +244,7 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         return FixOutcome.Done;
     }
 
-    private bool IsDevice(string id, string deviceClass)
+    private bool IsDevice(string id)
     {
         // Ids only ever contain letters, numbers and a few symbols. Anything else isn't a device id.
         if (id.Length is 0 or > 400 || id.Any(c => char.IsControl(c) || c is '\'' or '"'))
@@ -194,7 +255,7 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         try
         {
             using var search = new ManagementObjectSearcher($"SELECT PNPClass FROM Win32_PnPEntity WHERE PNPDeviceID = '{id.Replace(@"\", @"\\")}'");
-            return search.Get().Cast<ManagementObject>().Any(d => string.Equals(d["PNPClass"] as string, deviceClass, StringComparison.OrdinalIgnoreCase));
+            return search.Get().Cast<ManagementObject>().Any(d => DeviceClasses.Contains(d["PNPClass"] as string, StringComparer.OrdinalIgnoreCase));
         }
         catch (ManagementException ex)
         {

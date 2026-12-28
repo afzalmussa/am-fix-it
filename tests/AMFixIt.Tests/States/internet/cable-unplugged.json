@@ -1,0 +1,35 @@
+{
+  "app": "AM Fix It",
+  "version": "0.3.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T13:00:00+00:00",
+  "problem": "internet",
+  "note": "Desktop with only a cable socket, and nothing plugged in.",
+  "internet": {
+    "adapters": [
+      {
+        "id": "{1F2E3D4C-5B6A-4798-8A7B-6C5D4E3F2A1B}",
+        "deviceId": "PCI\\VEN_10EC&DEV_8168&SUBSYS_0A2E1028&REV_15\\01000000684CE00000",
+        "name": "Realtek PCIe GbE Family Controller",
+        "kind": "Cable",
+        "switchedOff": false,
+        "connected": false,
+        "address": "None",
+        "hasRouter": false
+      }
+    ],
+    "wifiRadio": "Unknown",
+    "wifiService": "Unknown",
+    "proxyOn": false
+  },
+  "found": [
+    {
+      "id": "net.adapters",
+      "state": "Fine"
+    },
+    {
+      "id": "net.cable",
+      "state": "Problem"
+    }
+  ]
+}

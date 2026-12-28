@@ -43,3 +43,22 @@ Printer won't print now opens from the first screen too. Before you start, open 
 8. **No printer.** On a PC with no printer set up, it says only file printers are there and explains how to add one.
 9. **Save details for support.** Save the file and open it in Notepad: it lists the printers, and a printer shared from another PC is shown as "PC 1" rather than that PC's name. No document names appear.
 10. **Test page with no printer.** On a PC with only Print to PDF, **Print a test page** says there's no printer to send one to.
+
+## Version 0.3 (phase 3): Wi-Fi and internet
+
+No Wi-Fi or internet now opens too. A laptop with Wi-Fi is best. Some steps cut the connection, so have this page open on a phone. Before you start, open Settings > Network & internet next to AM Fix It.
+
+1. **All fine.** On a working connection, choose **No Wi-Fi or internet**. Every line says "Looks fine", the Wi-Fi line gives the number of bars, and The internet says it was reached. It takes no more than about half a minute.
+2. **Wi-Fi switched off** (`TurnOnWifi`). Click the Wi-Fi button in the taskbar to switch it off. **Check again**: Wi-Fi says "Needs fixing". **Switch Wi-Fi on**: it comes on, with no permission box. Windows may take a moment to join your network, so if it says the change didn't help yet, wait ten seconds and **Check again**. Then turn Wi-Fi off and on with airplane mode instead and check the same.
+3. **Undo.** After step 2, **Undo** switches Wi-Fi off again. Switch it back on yourself.
+4. **Not joined.** Click Wi-Fi in the taskbar and disconnect from your network. **Check again**: it says Wi-Fi isn't joined, with what to do. **Show Wi-Fi networks** opens the list. Join again.
+5. **Adapter switched off** (`SwitchOnDevice`). Open Settings > Network & internet > Advanced network settings and click Disable next to Wi-Fi. **Check again**: it names the adapter and says it's switched off. **Switch it on**, say yes to Windows, and it says "Fixed" once Wi-Fi joins.
+6. **Wi-Fi service stopped** (`RestartWifiService`). Open Services, find WLAN AutoConfig and click Stop. **Check again**: Windows' Wi-Fi service says "Needs fixing". **Restart it**, say yes, and Wi-Fi joins again.
+7. **Router switched off.** Switch the router off at the wall. **Check again**: Wi-Fi isn't joined, or on a cable the cable line says nothing is plugged in. Switch it back on.
+8. **No internet past the router.** Unplug the router's phone or fibre cable, leaving it on. **Check again** after a minute: Your router says "Looks fine" and The internet says "Needs fixing" with what to try.
+9. **A broken proxy** (`TurnOffProxy`). In Settings > Network & internet > Proxy, under Use a proxy server, click Set up, switch it on, type `127.0.0.1` and port `9`, and save. **Check again**: Proxy server says "Needs fixing". **Stop using it** turns it off and web pages load. **Undo** puts it back, so turn it off again yourself.
+10. **Website names** (`ForgetSavedAddresses`). This is hard to cause on purpose. On a working connection, look for the line in the log after any check that says "names yes". If you ever see Looking up websites say "Needs fixing", click **Look them up again** and note whether it helped.
+11. **New address** (`RenewAddress`). Also hard to cause. If you ever see Network address say "Needs fixing", click **Ask again**, say yes to Windows, and note whether it helped. The log says "Asked the router for a new address".
+12. **Hotel or café Wi-Fi.** If you're on a network with a sign-in page, The internet says "Worth a look". **Open the sign-in page** brings it up.
+13. **Get Help with no internet.** With the internet cut as in step 8, open Windows' own Get Help app and search for "network troubleshooter". Note what it does, because Windows' own fix for no internet needs the internet. AM Fix It should still work.
+14. **Save details for support.** Save the file and open it in Notepad: it lists the adapters by make and model. Your Wi-Fi network's name, its password and your addresses aren't anywhere in it.

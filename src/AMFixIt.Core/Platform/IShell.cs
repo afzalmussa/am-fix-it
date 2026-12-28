@@ -10,8 +10,14 @@ public interface IShell
     /// <summary>Only https addresses are opened.</summary>
     void OpenWebsite(string address);
 
-    /// <summary>Opens a page of Windows' Settings. Only ms-settings addresses are opened.</summary>
+    /// <summary>Opens a page of Windows' Settings, or the list of Wi-Fi networks. Only ms-settings and ms-availablenetworks addresses are opened.</summary>
     void OpenSettings(string address);
+
+    /// <summary>
+    /// Opens the page Windows itself uses to bring up a hotel's or café's sign-in page. It's a plain http address on
+    /// purpose, because sign-in pages can only step in on those.
+    /// </summary>
+    void OpenSignInPage();
 
     /// <summary>Opens Windows' Device Manager, where devices can be switched on or off.</summary>
     void OpenDeviceManager();

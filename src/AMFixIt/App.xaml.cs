@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Internet;
 using AMFixIt.Core.Logging;
 using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
@@ -10,6 +11,7 @@ using AMFixIt.Services;
 using AMFixIt.ViewModels;
 using AMFixIt.Views;
 using AMFixIt.Windows.Fixing;
+using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Platform;
 using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
@@ -81,7 +83,9 @@ public partial class App : Application
         var printers = new WindowsPrinterSystem(log);
         var printerProblem = new PrinterProblem(printers, new PrinterFixes(printers, permission, log, dryRun: options.DryRun), log);
         var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log);
-        var screens = new[] { soundScreen, printerScreen };
+        var net = new WindowsNetSystem(log);
+        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log);
+        var screens = new[] { soundScreen, printerScreen, netScreen };
 
         var window = new MainWindow
         {
@@ -89,7 +93,7 @@ public partial class App : Application
             [
                 new(FixText.Problems.Sound, FixText.Problems.SoundDescription, soundScreen),
                 new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printerScreen),
-                new(FixText.Problems.Internet, FixText.Problems.InternetDescription, null),
+                new(FixText.Problems.Internet, FixText.Problems.InternetDescription, netScreen),
                 new(FixText.Problems.Camera, FixText.Problems.CameraDescription, null),
             ]),
         };

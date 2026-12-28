@@ -1,0 +1,31 @@
+{
+  "app": "AM Fix It",
+  "version": "0.3.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T13:00:00+00:00",
+  "problem": "internet",
+  "note": "No Wi-Fi driver, so Windows sees only Bluetooth networking.",
+  "internet": {
+    "adapters": [
+      {
+        "id": "{9E8D7C6B-5A49-4382-9171-605F4E3D2C1B}",
+        "deviceId": "BTH\\MS_BTHPAN\\6&2B6C3A1&0&2",
+        "name": "Bluetooth Device (Personal Area Network)",
+        "kind": "Other",
+        "switchedOff": false,
+        "connected": false,
+        "address": "None",
+        "hasRouter": false
+      }
+    ],
+    "wifiRadio": "On",
+    "wifiService": "Running",
+    "proxyOn": false
+  },
+  "found": [
+    {
+      "id": "net.adapters",
+      "state": "Problem"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "app": "AM Fix It",
+  "version": "0.3.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T13:00:00+00:00",
+  "problem": "internet",
+  "note": "Working, but one bar of signal.",
+  "internet": {
+    "adapters": [
+      {
+        "id": "{6A1B5C2E-8F3D-4E7A-9C1B-2D3E4F5A6B7C}",
+        "deviceId": "PCI\\VEN_8086&DEV_A0F0&SUBSYS_00748086&REV_20\\3&11583659&0&A3",
+        "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "kind": "WiFi",
+        "switchedOff": false,
+        "connected": true,
+        "address": "FromRouter",
+        "hasRouter": true
+      }
+    ],
+    "wifiRadio": "On",
+    "wifiService": "Running",
+    "proxyOn": false,
+    "signalBars": 1,
+    "routerAnswers": true,
+    "namesWork": true,
+    "internet": "Works"
+  },
+  "found": [
+    {
+      "id": "net.adapters",
+      "state": "Fine"
+    },
+    {
+      "id": "net.wifiservice",
+      "state": "Fine"
+    },
+    {
+      "id": "net.wifi",
+      "state": "WorthALook"
+    },
+    {
+      "id": "net.address",
+      "state": "Fine"
+    },
+    {
+      "id": "net.internet",
+      "state": "Fine"
+    }
+  ]
+}

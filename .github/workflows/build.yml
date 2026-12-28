@@ -55,18 +55,18 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # Reads this machine's sound and printer settings through Windows' own interfaces, to show they still answer.
-      - name: Read this machine's sound and printer settings
+      # Reads this machine's sound, printer and network settings through Windows' own interfaces, to show they still answer.
+      - name: Read this machine's sound, printer and network settings
         env:
           AMFIXIT_REAL: read
-        run: dotnet test tests/AMFixIt.UI.Tests -c Release --no-build --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests" --logger "console;verbosity=detailed"
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --no-build --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests" --logger "console;verbosity=detailed"
 
   windows-11:
     # Windows 11 as people have it at home, where the sound and print services are switched on. Reads the settings,
     # then breaks Microsoft Print to PDF and the print service on purpose and fixes them, and restarts the sound
     # services, all through the part of the app that has permission, the same way the Fix button does.
     # Not a blocker, because the machine may have no sound device at all.
-    name: Sound and printer fixes on Windows 11
+    name: Fixes on Windows 11
     runs-on: windows-11-arm
     continue-on-error: true
     timeout-minutes: 20
@@ -83,7 +83,7 @@ jobs:
       - name: Try it for real
         env:
           AMFIXIT_REAL: ${{ github.workspace }}\publish\AMFixIt.exe
-        run: dotnet test tests/AMFixIt.UI.Tests -c Release --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests" --logger "console;verbosity=detailed"
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests" --logger "console;verbosity=detailed"
 
   core-on-linux:
     # Proves AMFixIt.Core stays free of Windows-only code.

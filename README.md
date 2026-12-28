@@ -8,7 +8,7 @@ AM Fix It finds out why something on a Windows PC isn't working and fixes what W
 
 **[Download AMFixIt.exe](https://github.com/afzalmussa/am-fix-it/releases/latest/download/AMFixIt.exe)**, the latest version. There's nothing to install.
 
-Version 0.2 does sound and printers. Wi-Fi and camera follow.
+Version 0.3 does sound, printers, and Wi-Fi and internet. Camera follows.
 
 ## How it works
 
@@ -52,13 +52,28 @@ AM Fix It checks Windows' print service, which printers are set up, which one do
 
 Paper, ink, jams and open covers can't be fixed from Windows, so AM Fix It says what to do with the printer itself.
 
+## No Wi-Fi or internet
+
+AM Fix It works along the connection from the PC outwards and stops at the first link that's broken: the Wi-Fi or network cable socket, Wi-Fi itself and its signal, Windows' Wi-Fi service, the network address, the router, looking up website names, a proxy server, and the internet. It tries the internet with the same Microsoft test page Windows uses, so it can also spot a hotel's or café's sign-in page. It never reads your Wi-Fi network's name or password.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Switch Wi-Fi on | The same as the Wi-Fi button in the taskbar | Yes |
+| Switch it on (adapter) | Switches Wi-Fi or the network socket back on in Windows. Windows asks for permission | No |
+| Restart Windows' Wi-Fi service | Windows asks for permission | No |
+| Ask again (address) | Asks the router for a network address again. Windows asks for permission | No |
+| Look them up again | Makes Windows forget the website addresses it remembered | No |
+| Stop using it (proxy) | Turns off "Use a proxy server", keeping its details | Yes |
+
+When the fault is the router or the internet provider, AM Fix It says so and what to try.
+
 ## What AM Fix It never does
 
 It never uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
 
 ## If it gets something wrong
 
-**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on, and a printer shared from another PC is saved as "PC 1" rather than that PC's name. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
+**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on, a printer shared from another PC is saved as "PC 1" rather than that PC's name, and Wi-Fi network names and addresses aren't read at all. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
 
 ## Is it safe to use?
 

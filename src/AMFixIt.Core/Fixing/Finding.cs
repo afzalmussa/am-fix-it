@@ -42,7 +42,7 @@ public enum FixKind
     /// <summary>Switch back on an output that was switched off in Windows' sound settings. Can be undone.</summary>
     SwitchOnOutput,
 
-    /// <summary>Switch back on a sound card that was switched off in Device Manager. Needs permission.</summary>
+    /// <summary>Switch back on a sound card, network adapter or camera that was switched off in Device Manager. Needs permission.</summary>
     SwitchOnDevice,
 
     /// <summary>Restart Windows' two sound services. Needs permission.</summary>
@@ -62,6 +62,21 @@ public enum FixKind
 
     /// <summary>Restart Windows' print service. Needs permission.</summary>
     RestartPrintService,
+
+    /// <summary>Switch the PC's Wi-Fi on. Can be undone.</summary>
+    TurnOnWifi,
+
+    /// <summary>Restart Windows' Wi-Fi service (WLAN AutoConfig). Needs permission.</summary>
+    RestartWifiService,
+
+    /// <summary>Ask the router for a new network address. Needs permission.</summary>
+    RenewAddress,
+
+    /// <summary>Forget the website addresses Windows has remembered, so it looks them up again.</summary>
+    ForgetSavedAddresses,
+
+    /// <summary>Stop sending web traffic through a proxy server. Can be undone.</summary>
+    TurnOffProxy,
 }
 
 /// <summary>A fix the app can make, and exactly what it will change.</summary>

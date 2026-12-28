@@ -59,7 +59,7 @@ jobs:
       - name: Read this machine's sound, printer, network and camera settings
         env:
           AMFIXIT_REAL: read
-        run: dotnet test tests/AMFixIt.UI.Tests -c Release --no-build --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests|FullyQualifiedName~RealCameraTests" --logger "console;verbosity=detailed"
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --no-build --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests|FullyQualifiedName~RealCameraTests|FullyQualifiedName~RealDeviceTests" --logger "console;verbosity=detailed"
 
   windows-11:
     # Windows 11 as people have it at home, where the sound and print services are switched on. Reads the settings,
@@ -83,7 +83,7 @@ jobs:
       - name: Try it for real
         env:
           AMFIXIT_REAL: ${{ github.workspace }}\publish\AMFixIt.exe
-        run: dotnet test tests/AMFixIt.UI.Tests -c Release --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests|FullyQualifiedName~RealCameraTests" --logger "console;verbosity=detailed"
+        run: dotnet test tests/AMFixIt.UI.Tests -c Release --filter "FullyQualifiedName~RealSoundTests|FullyQualifiedName~RealPrinterTests|FullyQualifiedName~RealNetTests|FullyQualifiedName~RealCameraTests|FullyQualifiedName~RealDeviceTests" --logger "console;verbosity=detailed"
 
   core-on-linux:
     # Proves AMFixIt.Core stays free of Windows-only code.

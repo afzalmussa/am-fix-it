@@ -1,8 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AMFixIt.Core.Bluetooth;
 using AMFixIt.Core.Camera;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Internet;
+using AMFixIt.Core.Microphone;
 using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 
@@ -20,6 +22,8 @@ public sealed partial record SupportFile(string App, string Version, string Wind
     public const string PrinterProblem = "printer";
     public const string InternetProblem = "internet";
     public const string CameraProblem = "camera";
+    public const string MicrophoneProblem = "microphone";
+    public const string BluetoothProblem = "bluetooth";
 
     /// <summary>A line about the PC, written by whoever turns the file into a test. The app leaves it empty.</summary>
     public string? Note { get; init; }
@@ -33,6 +37,11 @@ public sealed partial record SupportFile(string App, string Version, string Wind
 
     /// <summary>Programs are kept by name only, never their full path, which can hold the person's user name.</summary>
     public CameraState? Camera { get; init; }
+
+    public MicState? Microphone { get; init; }
+
+    /// <summary>Paired devices are often named after their owner, so they become "Bluetooth device 1" and so on.</summary>
+    public BluetoothState? Bluetooth { get; init; }
 
     /// <summary>What the app made of it, so whoever reads the file can see what it said.</summary>
     public IReadOnlyList<SupportFinding>? Found { get; init; }
@@ -72,6 +81,26 @@ public sealed partial record SupportFile(string App, string Version, string Wind
             Camera = state,
             Found = CameraChecker.Check(state).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
         };
+
+    public static SupportFile ForMicrophone(MicState state, string version, string windows, DateTimeOffset saved)
+    {
+        var clean = state with { Inputs = Anonymise(new SoundState(state.Inputs, [], [], state.Service)).Outputs };
+        return new("AM Fix It", version, windows, saved, MicrophoneProblem)
+        {
+            Microphone = clean,
+            Found = MicChecker.Check(clean).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
+        };
+    }
+
+    public static SupportFile ForBluetooth(BluetoothState state, string version, string windows, DateTimeOffset saved)
+    {
+        var clean = state with { Paired = state.Paired.Select((d, i) => d with { Name = $"Bluetooth device {i + 1}" }).ToList() };
+        return new("AM Fix It", version, windows, saved, BluetoothProblem)
+        {
+            Bluetooth = clean,
+            Found = BluetoothChecker.Check(clean).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
+        };
+    }
 
     public string Write() => JsonSerializer.Serialize(this, Options);
 

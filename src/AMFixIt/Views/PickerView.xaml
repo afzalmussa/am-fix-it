@@ -31,7 +31,7 @@
                                     <TextBlock Text="{Binding Title}" Style="{StaticResource SubheadingText}" TextWrapping="Wrap" />
                                     <TextBlock Text="{Binding Description}" Style="{StaticResource BodyText}" Margin="0,6,0,0" />
                                     <TextBlock Text="{Binding ReadyText}" Style="{StaticResource MutedText}" Margin="0,8,0,0"
-                                               Visibility="{Binding IsReady, Converter={StaticResource Not}, ConverterParameter=Visibility}" />
+                                               Visibility="{Binding ShowsReadyText, Converter={StaticResource BoolToVisibility}}" />
                                 </StackPanel>
                             </Button>
                         </DataTemplate>

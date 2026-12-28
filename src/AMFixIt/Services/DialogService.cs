@@ -24,6 +24,12 @@ public sealed class DialogService : IDialogService
         new HistoryWindow { DataContext = history, Owner = ActiveWindow() }.ShowDialog();
     }
 
+    public void ShowWifiWatch(ViewModels.WifiWatchViewModel watch)
+    {
+        new WifiWatchWindow { DataContext = watch, Owner = ActiveWindow() }.Show();
+        _ = watch.StartAsync();
+    }
+
     public bool Confirm(string heading, string body, string yesText, string noText) =>
         // The main (default) button is the safe "no", so pressing Enter never starts anything.
         ChoiceWindow.Show(ActiveWindow(), new Choice(heading, body, PrimaryText: noText, SecondaryText: yesText)) == ChoiceResult.Secondary;

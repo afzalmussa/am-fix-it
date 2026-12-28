@@ -8,6 +8,7 @@ namespace AMFixIt.Windows.Sound;
 internal enum DataFlow
 {
     Render = 0,
+    Capture = 1,
 }
 
 internal enum Role

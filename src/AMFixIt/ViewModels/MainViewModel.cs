@@ -11,7 +11,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace AMFixIt.ViewModels;
 
 /// <summary>One of the tiles on the first screen.</summary>
-public sealed class ProblemTileViewModel(string title, string description, IAsyncRelayCommand? open)
+public sealed class ProblemTileViewModel(string title, string description, IAsyncRelayCommand? open, Func<bool>? locked = null) : ObservableObject
 {
     public string Title { get; } = title;
 
@@ -20,13 +20,25 @@ public sealed class ProblemTileViewModel(string title, string description, IAsyn
     /// <summary>Problems that aren't built yet are shown, but can't be opened.</summary>
     public bool IsReady => open is not null;
 
-    public string ReadyText => IsReady ? "" : FixText.NotReady;
+    /// <summary>A Pro screen in the free version. It still opens the licence window when clicked.</summary>
+    public bool IsLocked => locked?.Invoke() == true;
+
+    public string ReadyText => !IsReady ? FixText.NotReady : IsLocked ? FixText.ProScreen : "";
+
+    public bool ShowsReadyText => ReadyText.Length > 0;
 
     public IAsyncRelayCommand Open { get; } = open ?? new AsyncRelayCommand(() => Task.CompletedTask, () => false);
+
+    public void LicenceChanged()
+    {
+        OnPropertyChanged(nameof(IsLocked));
+        OnPropertyChanged(nameof(ReadyText));
+        OnPropertyChanged(nameof(ShowsReadyText));
+    }
 }
 
-/// <summary>A problem's place on the first screen. Null screen means it isn't built yet.</summary>
-public sealed record ProblemChoice(string Title, string Description, ProblemViewModel? Screen);
+/// <summary>A problem's place on the first screen. Null screen means it isn't built yet. A Pro screen needs Pro to open.</summary>
+public sealed record ProblemChoice(string Title, string Description, ProblemViewModel? Screen, bool ProOnly = false);
 
 public sealed partial class MainViewModel : ObservableObject
 {
@@ -51,7 +63,9 @@ public sealed partial class MainViewModel : ObservableObject
         _screens = problems.Select(p => p.Screen).OfType<ProblemViewModel>().ToList();
         IsDryRun = options.DryRun;
         Problems = problems
-            .Select(p => new ProblemTileViewModel(p.Title, p.Description, p.Screen is { } screen ? new AsyncRelayCommand(() => OpenAsync(screen)) : null))
+            .Select(p => new ProblemTileViewModel(p.Title, p.Description,
+                p.Screen is { } screen ? new AsyncRelayCommand(() => p.ProOnly && IsLockedOut ? ShowProAsync(p.Title) : OpenAsync(screen)) : null,
+                p.ProOnly ? () => IsLockedOut : null))
             .ToList();
     }
 
@@ -99,6 +113,16 @@ public sealed partial class MainViewModel : ObservableObject
 
     public bool CanGetPro => HasLicence && !IsPro && _settings.HasCheckoutUrl;
 
+    /// <summary>Pro screens are locked only in the free version. Test mode and tests without a licence open them.</summary>
+    private bool IsLockedOut => _licence is not null && !IsPro && !IsDryRun;
+
+    private Task ShowProAsync(string title)
+    {
+        _log.Info($"The person chose {title}, which needs Pro.");
+        _dialogs?.ShowLicence();
+        return Task.CompletedTask;
+    }
+
     /// <summary>Call once the window is ready, so the header and the Fix buttons follow the licence.</summary>
     public void FollowLicence()
     {
@@ -126,6 +150,11 @@ public sealed partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(IsPro));
             OnPropertyChanged(nameof(CanGetPro));
             OnPropertyChanged(nameof(HistoryText));
+            foreach (var tile in Problems)
+            {
+                tile.LicenceChanged();
+            }
+
             foreach (var screen in _screens)
             {
                 screen.ProChanged();

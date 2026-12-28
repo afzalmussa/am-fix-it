@@ -1,0 +1,21 @@
+{
+  "app": "AM Fix It",
+  "version": "0.6.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T15:00:00+00:00",
+  "problem": "bluetooth",
+  "note": "Device Manager didn't answer.",
+  "bluetooth": {
+    "adapters": [],
+    "paired": [],
+    "radio": "Unknown",
+    "service": "Running",
+    "adaptersUnknown": true
+  },
+  "found": [
+    {
+      "id": "bt.adapter",
+      "state": "CantTell"
+    }
+  ]
+}

@@ -134,3 +134,11 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **The Wi-Fi watch only reads,** using the same checks as the internet screen, every 30 seconds while its window is open. It's kept in memory, a day at most, and nothing runs once the window closes. Drop-outs are sorted into "lost the Wi-Fi" and "connected but no internet", because the first points at the Wi-Fi and the second at the router or the provider.
 
+## Phase 7: the trial
+
+**A pre-release, not a different app.** The trial is the same build with a tag like `v0.9.0-trial.1`, which the release workflow marks as a pre-release, so the public download link isn't moved. Testers get a normal Pro key, which keeps working after 1.0.
+
+**Support files are the feedback.** The app already saves what it read with nothing personal in it, and each one becomes a recorded state test. Nothing is sent from the app by itself: the tester emails the file, so they see what's in it first.
+
+**The Wi-Fi watch overnight.** The plan says the watch logs drop-outs overnight. It does, as long as the PC stays on with the watch window open; it doesn't run once the window closes, so nothing runs in the background without the person knowing. If testers want it to run without the window, that's a 1.x change.
+

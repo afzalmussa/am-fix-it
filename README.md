@@ -123,6 +123,10 @@ It never changes rules set by an organisation, uninstalls devices or deletes dri
 
 AM Fix It opens as you, not as administrator. It only asks Windows for permission for the fixes listed above, and the part that has permission only accepts those fixes. Everything it does is written to a log, which **View log** opens. Checking a Pro licence sends only the key, AM Software's account number and a random name for the PC to Polar, AM Software's payment provider.
 
+## Test version
+
+Version 0.9 is a trial for a few people before 1.0. If you're one of them, [docs/trial.md](docs/trial.md) says what to do when it gets something wrong.
+
 ## Building it
 
 You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. The Pro licence settings are in `src/AMFixIt.Core/Configuration/appsettings.json`, which holds no secret, and a Debug build run with `AMFIXIT_DEV_PRO=1` shows Pro without a key. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, and [docs/design.md](docs/design.md) explains the decisions.

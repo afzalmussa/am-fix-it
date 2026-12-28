@@ -105,6 +105,19 @@ public class WindowSmokeTests
         });
     }
 
+    [Fact]
+    public void The_wifi_watch_window_loads()
+    {
+        WpfHost.Run(() =>
+        {
+            var watch = new WifiWatchViewModel(new FakeNetSystem(new AMFixIt.Core.Internet.NetState([])), new FakeDialogs(), new MemoryLog(), () => "Windows 11");
+            var window = new WifiWatchWindow { DataContext = watch };
+            var content = Show(window, 620, 540);
+            Assert.NotNull(content);
+            window.Close();
+        });
+    }
+
     private static object? AutomationName(DependencyObject element) => element.GetValue(System.Windows.Automation.AutomationProperties.NameProperty);
 
     private static FrameworkElement Show(Window window, int width, int height)

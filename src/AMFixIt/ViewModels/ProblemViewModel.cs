@@ -328,7 +328,7 @@ public sealed partial class ProblemViewModel : ObservableObject
         }
     }
 
-    private static string WindowsName() =>
+    public static string WindowsName() =>
         $"{(OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? "Windows 11" : "Windows 10")} ({Environment.OSVersion.Version})";
 
     /// <summary>Whether a step saved in the history belongs to this screen's problem.</summary>

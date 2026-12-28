@@ -1,0 +1,49 @@
+<Window x:Class="AMFixIt.Views.WifiWatchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AMFixIt.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:WifiWatchViewModel}"
+        Title="Wi-Fi watch"
+        Icon="pack://application:,,,/AMFixIt;component/Assets/am-icon-white-edge.ico"
+        Style="{StaticResource AppWindowStyle}"
+        Width="620" Height="540" WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="28,24,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Style="{StaticResource HeadingText}" FontSize="23" Text="{Binding Title}" />
+        <TextBlock Grid.Row="1" Style="{StaticResource BodyText}" Margin="0,8,0,12" Text="{Binding Intro}" />
+        <TextBlock Grid.Row="2" Style="{StaticResource SubheadingText}" TextWrapping="Wrap" Text="{Binding SummaryText}"
+                   AutomationProperties.LiveSetting="Polite" />
+        <TextBlock Grid.Row="3" Style="{StaticResource BodyText}" Margin="0,6,0,0" Text="{Binding AdviceText}" />
+        <TextBlock Grid.Row="4" Style="{StaticResource MutedText}" Margin="0,10,0,8" Text="{Binding LastLookText}" />
+
+        <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding DropOuts}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,2" Text="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Save report" Style="{StaticResource SecondaryButton}" Command="{Binding SaveReportCommand}" Margin="0,0,12,0" />
+            <Button Content="Stop watching" Style="{StaticResource SecondaryButton}" Command="{Binding StopCommand}" Margin="0,0,12,0"
+                    Visibility="{Binding IsWatching, Converter={StaticResource BoolToVisibility}}" />
+            <Button Content="Close" Style="{StaticResource PrimaryButton}" IsCancel="True" Click="OnClose" />
+        </StackPanel>
+    </Grid>
+</Window>

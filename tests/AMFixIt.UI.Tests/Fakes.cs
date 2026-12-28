@@ -75,6 +75,10 @@ internal sealed class FakeDialogs : IDialogService
         history.Load();
         HistoryShown++;
     }
+
+    public List<WifiWatchViewModel> Watches { get; } = [];
+
+    public void ShowWifiWatch(WifiWatchViewModel watch) => Watches.Add(watch);
 }
 
 /// <summary>Sound settings in memory. Fixes change the state the way Windows would.</summary>

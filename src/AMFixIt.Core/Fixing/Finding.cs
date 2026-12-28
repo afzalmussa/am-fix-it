@@ -89,6 +89,33 @@ public enum FixKind
 
     /// <summary>Let one app from the Microsoft Store use the camera. Can be undone.</summary>
     AllowCameraForApp,
+
+    /// <summary>Make a microphone the one calls and recordings use. Can be undone.</summary>
+    ChooseInput,
+
+    /// <summary>Unmute a microphone and, if it's almost silent, turn it up. Can be undone.</summary>
+    TurnUpInput,
+
+    /// <summary>Switch back on a microphone that was switched off in Windows' sound settings. Can be undone.</summary>
+    SwitchOnInput,
+
+    /// <summary>Turn on "Microphone access" for the whole PC. Needs permission.</summary>
+    AllowMicrophoneForPc,
+
+    /// <summary>Turn on "Let apps access your microphone". Can be undone.</summary>
+    AllowMicrophoneForApps,
+
+    /// <summary>Turn on "Let desktop apps access your microphone". Can be undone.</summary>
+    AllowMicrophoneForDesktopApps,
+
+    /// <summary>Let one app from the Microsoft Store use the microphone. Can be undone.</summary>
+    AllowMicrophoneForApp,
+
+    /// <summary>Switch Bluetooth on. Can be undone.</summary>
+    TurnOnBluetooth,
+
+    /// <summary>Restart Windows' Bluetooth service. Needs permission.</summary>
+    RestartBluetoothService,
 }
 
 /// <summary>A fix the app can make, and exactly what it will change.</summary>

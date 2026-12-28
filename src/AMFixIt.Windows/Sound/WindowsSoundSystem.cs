@@ -31,16 +31,28 @@ public sealed class WindowsSoundSystem(IAppLog log) : ISoundSystem
         return state;
     }
 
-    private List<SoundOutput> ReadOutputs()
+    private List<SoundOutput> ReadOutputs() => ReadEndpoints(DataFlow.Render);
+
+    /// <summary>The microphones, read the same way as outputs. Their ids work with the same change functions.</summary>
+    public IReadOnlyList<SoundOutput>? ReadInputs() => Safely("the microphones", () => ReadEndpoints(DataFlow.Capture));
+
+    public ServiceState ServiceState => ReadService();
+
+    private List<SoundOutput> ReadEndpoints(DataFlow flow)
     {
         var enumerator = Enumerator();
         string? defaultId = null;
-        if (enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia, out var current) == 0)
+        if (enumerator.GetDefaultAudioEndpoint(flow, Role.Communications, out var communications) == 0 && flow == DataFlow.Capture)
+        {
+            communications.GetId(out defaultId);
+        }
+
+        if (defaultId is null && enumerator.GetDefaultAudioEndpoint(flow, Role.Multimedia, out var current) == 0)
         {
             current.GetId(out defaultId);
         }
 
-        Check(enumerator.EnumAudioEndpoints(DataFlow.Render, DeviceState.All, out var devices));
+        Check(enumerator.EnumAudioEndpoints(flow, DeviceState.All, out var devices));
         Check(devices.GetCount(out var count));
         var outputs = new List<SoundOutput>();
         for (uint i = 0; i < count; i++)
@@ -50,7 +62,7 @@ public sealed class WindowsSoundSystem(IAppLog log) : ISoundSystem
                 continue;
             }
 
-            var name = "Sound output";
+            var name = flow == DataFlow.Capture ? "Microphone" : "Sound output";
             var kind = OutputKind.Other;
             if (device.OpenPropertyStore(0, out var properties) == 0)
             {

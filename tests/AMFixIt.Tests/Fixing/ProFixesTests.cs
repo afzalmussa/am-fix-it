@@ -16,7 +16,7 @@ public class ProFixesTests
     [Fact]
     public void Every_pro_fix_says_how_to_do_it_by_hand()
     {
-        foreach (var kind in Enum.GetValues<FixKind>().Where(ProFixes.IsPro))
+        foreach (var kind in Enum.GetValues<FixKind>().Where(k => ProFixes.IsPro(k) || ProFixes.IsOnProScreen(k)))
         {
             Assert.StartsWith("To do it yourself", ProFixes.Steps(kind), StringComparison.Ordinal);
         }

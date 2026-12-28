@@ -1,23 +1,28 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using AMFixIt.Core.Bluetooth;
 using AMFixIt.Core.Camera;
 using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Licensing;
 using AMFixIt.Core.Internet;
 using AMFixIt.Core.Logging;
+using AMFixIt.Core.Microphone;
 using AMFixIt.Core.Printing;
 using AMFixIt.Core.Sound;
 using AMFixIt.Services;
 using AMFixIt.ViewModels;
 using AMFixIt.Views;
+using AMFixIt.Windows.Bluetooth;
 using AMFixIt.Windows.Camera;
 using AMFixIt.Windows.Fixing;
 using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Licensing;
+using AMFixIt.Windows.Microphone;
 using AMFixIt.Windows.Platform;
 using AMFixIt.Windows.Printing;
+using AMFixIt.Windows.Privacy;
 using AMFixIt.Windows.Sound;
 
 namespace AMFixIt;
@@ -102,10 +107,25 @@ public partial class App : Application
         var printerProblem = new PrinterProblem(printers, new PrinterFixes(printers, permission, log, dryRun: options.DryRun), log);
         var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var net = new WindowsNetSystem(log);
-        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
+        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell, () =>
+        {
+            if (!pro.IsPro)
+            {
+                log.Info("The person clicked Watch the Wi-Fi, which needs Pro.");
+                dialogs.ShowLicence();
+                return;
+            }
+
+            dialogs.ShowWifiWatch(new WifiWatchViewModel(net, dialogs, log, ProblemViewModel.WindowsName));
+        }), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var camera = new WindowsCameraSystem(log);
         var cameraScreen = new ProblemViewModel(new CameraProblem(camera, new CameraFixes(camera, permission, log, dryRun: options.DryRun), log), CameraActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
-        var screens = new[] { soundScreen, printerScreen, netScreen, cameraScreen };
+        var micPrivacy = new WindowsPrivacySwitches(WindowsPrivacySwitches.Microphone, WindowsPrivacySwitches.MicrophonePolicy, log);
+        var mic = new WindowsMicSystem(sound, micPrivacy, log);
+        var micScreen = new ProblemViewModel(new MicProblem(mic, new MicFixes(sound, micPrivacy, permission, log, dryRun: options.DryRun), log), MicActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
+        var bluetooth = new WindowsBluetoothSystem(log);
+        var bluetoothScreen = new ProblemViewModel(new BluetoothProblem(bluetooth, permission, log, dryRun: options.DryRun), BluetoothActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
+        var screens = new[] { soundScreen, printerScreen, netScreen, cameraScreen, micScreen, bluetoothScreen };
 
         var window = new MainWindow
         {
@@ -115,6 +135,8 @@ public partial class App : Application
                 new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printerScreen),
                 new(FixText.Problems.Internet, FixText.Problems.InternetDescription, netScreen),
                 new(FixText.Problems.Camera, FixText.Problems.CameraDescription, cameraScreen),
+                new(FixText.Problems.Microphone, FixText.Problems.MicrophoneDescription, micScreen, ProOnly: true),
+                new(FixText.Problems.Bluetooth, FixText.Problems.BluetoothDescription, bluetoothScreen, ProOnly: true),
             ], licence, dialogs, settings, new HistoryViewModel(history, screens, log)),
         };
         MainWindow = window;

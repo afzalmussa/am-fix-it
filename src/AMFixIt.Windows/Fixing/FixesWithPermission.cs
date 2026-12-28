@@ -3,9 +3,11 @@ using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Logging;
+using AMFixIt.Windows.Bluetooth;
 using AMFixIt.Windows.Camera;
 using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Printing;
+using AMFixIt.Windows.Privacy;
 using AMFixIt.Windows.Sound;
 
 namespace AMFixIt.Windows.Fixing;
@@ -24,7 +26,9 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         { Kind: FixKind.SwitchOnDevice, Target: { } id } => SwitchOn(id),
         { Kind: FixKind.RestartWifiService } => RestartWifi(),
         { Kind: FixKind.RenewAddress, Target: { } id } => Renew(id),
-        { Kind: FixKind.AllowCameraForPc } => AllowCamera(),
+        { Kind: FixKind.AllowCameraForPc } => AllowForPc(WindowsCameraSystem.ConsentKey, "camera"),
+        { Kind: FixKind.AllowMicrophoneForPc } => AllowForPc(WindowsPrivacySwitches.KeyFor(WindowsPrivacySwitches.Microphone), "microphone"),
+        { Kind: FixKind.RestartBluetoothService } => RestartBluetooth(),
         { Kind: FixKind.RestartPrintService } => RestartPrinting(clearQueue: false),
         { Kind: FixKind.ClearPrintQueue } => RestartPrinting(clearQueue: true),
         { Kind: FixKind.ResumePrinter, Target: { } name } => WithPrinter(name, printer => Number(printer.InvokeMethod("Resume", null)) == 0, "Carried on printing"),
@@ -168,22 +172,42 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         }
     }
 
-    /// <summary>Only these kinds of device can be switched on: sound, network and camera.</summary>
-    private static readonly string[] DeviceClasses = ["MEDIA", "Net", "Camera", "Image"];
+    /// <summary>Only these kinds of device can be switched on: sound, network, camera and Bluetooth.</summary>
+    private static readonly string[] DeviceClasses = ["MEDIA", "Net", "Camera", "Image", "Bluetooth"];
 
-    /// <summary>Switches on Camera access for everyone, the same value Settings writes. Rules set by an organisation are left alone.</summary>
-    private FixOutcome AllowCamera()
+    /// <summary>
+    /// Switches on camera or microphone access for everyone, the same value Settings writes. The key is fixed in the
+    /// code, never sent. Rules set by an organisation are left alone.
+    /// </summary>
+    private FixOutcome AllowForPc(string consentKey, string what)
     {
         try
         {
-            using var key = Microsoft.Win32.Registry.LocalMachine.CreateSubKey(WindowsCameraSystem.ConsentKey);
+            using var key = Microsoft.Win32.Registry.LocalMachine.CreateSubKey(consentKey);
             key.SetValue("Value", "Allow", Microsoft.Win32.RegistryValueKind.String);
-            log.Info("Switched on camera access for the PC.");
+            log.Info($"Switched on {what} access for the PC.");
             return FixOutcome.Done;
         }
         catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
         {
-            log.Error("Couldn't switch on camera access.", ex);
+            log.Error($"Couldn't switch on {what} access.", ex);
+            return FixOutcome.Failed;
+        }
+    }
+
+    private FixOutcome RestartBluetooth()
+    {
+        using var service = new ServiceController(WindowsBluetoothSystem.Service);
+        try
+        {
+            Stop(service);
+            Start(service);
+            log.Info("Restarted the Bluetooth service.");
+            return FixOutcome.Done;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ServiceProcess.TimeoutException or System.ComponentModel.Win32Exception)
+        {
+            log.Error("Couldn't restart the Bluetooth service.", ex);
             return FixOutcome.Failed;
         }
     }

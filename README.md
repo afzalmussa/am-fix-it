@@ -79,11 +79,37 @@ AM Fix It checks the camera in Device Manager, then each of Windows' camera priv
 
 A sliding cover or a camera key on the keyboard can't be seen from Windows, so AM Fix It always mentions them.
 
+## Microphone not working (Pro)
+
+AM Fix It checks Windows' sound service, then the microphones Windows knows about, which one calls use, whether it's muted or turned right down, and then the microphone's privacy switches in the same order as the camera's. A headset that's plugged in but not chosen is suggested.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Use (a microphone) | Makes it the one calls and recordings use | Yes |
+| Turn it up | Unmutes it and, if it's very low, sets it to half way | Yes |
+| Switch it on (microphone) | Switches it back on in sound settings | Yes |
+| Allow it (apps, programs or one app) | Switches the privacy switch back on | Yes |
+| Switch it on (Microphone access) | Switches on microphone access for everyone on the PC. Windows asks for permission | No |
+
+## Bluetooth won't connect (Pro)
+
+AM Fix It checks the PC's own Bluetooth in Device Manager, Windows' Bluetooth service, whether Bluetooth is switched on, and which paired devices are connected. Pairing and removing devices stay in Settings, which **Open Bluetooth settings** opens.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Switch Bluetooth on | The same as the Bluetooth button in the taskbar | Yes |
+| Restart it | Restarts Windows' Bluetooth service. Windows asks for permission | No |
+| Switch it on (Bluetooth) | Switches the PC's Bluetooth back on in Device Manager. Windows asks for permission | No |
+
+## Wi-Fi watch (Pro)
+
+For a connection that drops now and then. **Watch the Wi-Fi** on the internet screen looks every 30 seconds while its window is open and lists each drop-out, with whether the PC lost the Wi-Fi itself or only the internet past the router. **Save report** saves the list for your internet provider. It only reads, and stops when the window closes.
+
 ## Free and Pro
 
 The free version runs every check and does the fixes you could click yourself in Settings: choosing a printer or speakers, unmuting, un-pausing a printer, switching Wi-Fi on, turning off a proxy and the camera privacy switches. For the fixes that need Windows' permission it says how to do them yourself, step by step.
 
-AM Fix It Pro does those for you: restarting the sound, print and Wi-Fi services, clearing the print queue, turning off offline mode, asking the router for a new address, making Windows look up websites again, switching devices back on, and Camera access for the PC. It adds **Fix it for me**, which fixes each problem in turn and checks again after each, **Save a report** to send to whoever helps you, and **Past fixes**, which lists every fix with Undo on any that can be undone. It's a one-off payment of £39.99, with no subscription, for up to 3 PCs. **Get Pro** at the top of the window buys it, and **Enter licence key** switches it on.
+AM Fix It Pro does those for you: restarting the sound, print and Wi-Fi services, clearing the print queue, turning off offline mode, asking the router for a new address, making Windows look up websites again, switching devices back on, and Camera access for the PC. It adds the microphone and Bluetooth screens, the Wi-Fi watch, **Fix it for me**, which fixes each problem in turn and checks again after each, **Save a report** to send to whoever helps you, and **Past fixes**, which lists every fix with Undo on any that can be undone. It's a one-off payment of £39.99, with no subscription, for up to 3 PCs. **Get Pro** at the top of the window buys it, and **Enter licence key** switches it on.
 
 ## What AM Fix It never does
 

@@ -1,0 +1,53 @@
+{
+  "app": "AM Fix It",
+  "version": "0.6.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T15:00:00+00:00",
+  "problem": "microphone",
+  "note": "The microphone is at 1%.",
+  "microphone": {
+    "inputs": [
+      {
+        "id": "{0.0.1.00000000}.{m1}",
+        "name": "Microphone Array (Realtek(R) Audio)",
+        "kind": "Other",
+        "state": "Active",
+        "isDefault": true,
+        "volume": 0.01,
+        "muted": false
+      }
+    ],
+    "service": "Running",
+    "privacy": {
+      "blockedByRule": false,
+      "forPc": "Allowed",
+      "forApps": "Allowed",
+      "forDesktopApps": "Allowed",
+      "deniedApps": [],
+      "inUseBy": []
+    }
+  },
+  "found": [
+    {
+      "id": "mic.inputs",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.default",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.level",
+      "state": "Problem",
+      "fix": "TurnUpInput"
+    },
+    {
+      "id": "mic.apps",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.desktop",
+      "state": "Fine"
+    }
+  ]
+}

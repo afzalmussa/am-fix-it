@@ -101,3 +101,24 @@ These need Pro switched on, except step 4.
 5. **Save a report.** On any screen, **Save a report** and save it to Documents. Open it in Notepad: it lists each check and what was changed today, in plain words.
 6. **Past fixes.** **Past fixes** at the bottom of the window lists every fix, newest first, across all four problems, with when it was made. Choose Print to PDF as in 0.2 step 2, fix it, then mute the volume and fix that. In Past fixes, **Undo** on the printer one puts Print to PDF back even though it wasn't the last fix. It then shows as undone with no Undo button.
 7. **After closing.** Close AM Fix It and open it again: Past fixes still lists everything.
+
+## Version 0.7 (phase 6, part 2): microphone, Bluetooth and Wi-Fi watch
+
+All three are Pro. Switch Pro on first, except for step 1. A laptop with a microphone and Bluetooth is best, plus Bluetooth headphones or a mouse.
+
+1. **Free version.** Remove Pro from this PC. The **Microphone not working** and **Bluetooth won't connect** tiles say Pro, and clicking either opens the licence window. On **No Wi-Fi or internet**, **Watch the Wi-Fi** does the same. Put Pro back and the tiles open without checking again.
+2. **Microphone all fine.** Choose **Microphone not working**. Microphones, Which microphone is used and Microphone level say "Looks fine", with a note about mute keys on headsets.
+3. **Muted microphone** (`TurnUpInput`). In Settings > System > Sound, open your microphone and turn its volume to 0, or mute it in the old Sound control panel's Recording tab. **Check again**, **Turn it up**, and it says "Fixed". **Undo** puts it back.
+4. **Headset not chosen** (`ChooseInput`). Plug in a headset with a microphone, then choose the laptop's own microphone in sound settings. **Check again**: Which microphone is used says "Worth a look" and offers the headset. **Use** it. **Undo** goes back.
+5. **Microphone switched off** (`SwitchOnInput`). In the Sound control panel's Recording tab, right-click the microphone and choose Disable. **Check again**: it names it and says it's switched off. **Switch it on**. **Undo** switches it off again, so switch it back on yourself.
+6. **Apps blocked** (`AllowMicrophoneForApps`). In Settings > Privacy & security > Microphone, switch off "Let apps access your microphone". **Check again**, **Allow it**, with no permission box. **Undo** switches it off again.
+7. **Programs blocked** (`AllowMicrophoneForDesktopApps`). Switch off "Let desktop apps access your microphone". **Check again**, **Allow it**. A call in Teams, Zoom or the browser can hear you again.
+8. **One app blocked** (`AllowMicrophoneForApp`). Switch off one app, such as Camera or Voice Recorder, in the list. **Check again**: it's named and says "Worth a look". **Allow it**.
+9. **Microphone access off for the PC** (`AllowMicrophoneForPc`). Switch off "Microphone access" at the top. **Check again**: it says "Needs fixing" and Windows will ask for permission. Say yes and it comes back on.
+10. **Bluetooth all fine.** Connect your Bluetooth headphones or mouse. Choose **Bluetooth won't connect**: it names the PC's Bluetooth and says the device is connected.
+11. **Bluetooth off** (`TurnOnBluetooth`). Switch Bluetooth off from the taskbar. **Check again**, **Switch Bluetooth on**, with no permission box. **Undo** switches it off again.
+12. **Not connected.** Switch the headphones off, or put them in their case. **Check again**: Paired devices says "Worth a look", with what to try. **Open Bluetooth settings** opens Settings at Bluetooth & devices.
+13. **Bluetooth service stopped** (`RestartBluetoothService`). In Services, stop Bluetooth Support Service. **Check again**, **Restart it**, say yes to Windows, and it says "Fixed".
+14. **Bluetooth switched off in Device Manager** (`SwitchOnDevice`). Open Bluetooth in Device Manager, right-click the PC's own Bluetooth (usually Intel, Realtek, MediaTek or Qualcomm, not a device you paired) and choose Disable device. **Check again**, **Switch it on**, say yes, and Bluetooth comes back.
+15. **Save details for support.** Save Bluetooth details and open them in Notepad: paired devices are "Bluetooth device 1" and so on, never their own names.
+16. **Wi-Fi watch.** On **No Wi-Fi or internet**, click **Watch the Wi-Fi**. A window opens and says it's watching. Leave it for 2 minutes, then switch Wi-Fi off for a minute and on again. Within 30 seconds of switching off it says "not connected". After it's back, it lists 1 drop-out with its time. **Save report** saves a text file that lists it. **Stop watching** stops, and closing the window stops it too.

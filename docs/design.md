@@ -118,3 +118,19 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **The report is plain text,** what the screen showed and what was changed today, so it can be read on a phone. It's for a person helping, while "Save details for support" stays the file for AM Software.
 
+## Phase 6, part 2: microphone, Bluetooth and Wi-Fi watch
+
+**Microphones are sound inputs.** Windows lists them with the same functions as speakers, and the same functions choose, unmute and switch them on, so the microphone screen reuses the sound code with Windows' capture list. Calls use Windows' communications choice, so that's the one checked.
+
+**One privacy reader for every privacy page.** The microphone's switches sit beside the camera's in the registry, with the same values, so `WindowsPrivacySwitches` reads any page by name. The camera keeps its own reader from phase 4, which already passed its tests on Windows.
+
+**Bluetooth's own part only.** Device Manager's Bluetooth list also holds every paired device and Windows' own Bluetooth parts, all with ids starting BTH. Only the others are the PC's Bluetooth. The helper may now switch on the Bluetooth class as well as sound, network and camera.
+
+**Not connected is worth a look, not a problem.** Headphones in their case aren't connected on purpose. Pairing, removing and re-pairing aren't done by the app: Windows' own pairing screens handle PIN codes and the like, and a wrong guess there can't be undone.
+
+**Paired devices are anonymised** in support files, as they're often named after their owner.
+
+**Whole screens are Pro.** The plan lists Bluetooth and the microphone as Pro, so their tiles say Pro in the free version and open the licence window. Test mode opens them.
+
+**The Wi-Fi watch only reads,** using the same checks as the internet screen, every 30 seconds while its window is open. It's kept in memory, a day at most, and nothing runs once the window closes. Drop-outs are sorted into "lost the Wi-Fi" and "connected but no internet", because the first points at the Wi-Fi and the second at the router or the provider.
+

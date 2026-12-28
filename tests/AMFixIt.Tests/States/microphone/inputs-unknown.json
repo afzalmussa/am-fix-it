@@ -1,0 +1,27 @@
+{
+  "app": "AM Fix It",
+  "version": "0.6.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T15:00:00+00:00",
+  "problem": "microphone",
+  "note": "Windows didn't list its microphones.",
+  "microphone": {
+    "inputs": [],
+    "service": "Running",
+    "privacy": {
+      "blockedByRule": false,
+      "forPc": "Allowed",
+      "forApps": "Allowed",
+      "forDesktopApps": "Allowed",
+      "deniedApps": [],
+      "inUseBy": []
+    },
+    "inputsUnknown": true
+  },
+  "found": [
+    {
+      "id": "mic.inputs",
+      "state": "CantTell"
+    }
+  ]
+}

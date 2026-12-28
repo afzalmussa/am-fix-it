@@ -1,0 +1,53 @@
+{
+  "app": "AM Fix It",
+  "version": "0.6.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T15:00:00+00:00",
+  "problem": "microphone",
+  "note": "Programs such as Zoom can't use the microphone.",
+  "microphone": {
+    "inputs": [
+      {
+        "id": "{0.0.1.00000000}.{m1}",
+        "name": "Microphone Array (Realtek(R) Audio)",
+        "kind": "Other",
+        "state": "Active",
+        "isDefault": true,
+        "volume": 0.8,
+        "muted": false
+      }
+    ],
+    "service": "Running",
+    "privacy": {
+      "blockedByRule": false,
+      "forPc": "Allowed",
+      "forApps": "Allowed",
+      "forDesktopApps": "Denied",
+      "deniedApps": [],
+      "inUseBy": []
+    }
+  },
+  "found": [
+    {
+      "id": "mic.inputs",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.default",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.level",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.apps",
+      "state": "Fine"
+    },
+    {
+      "id": "mic.desktop",
+      "state": "Problem",
+      "fix": "AllowMicrophoneForDesktopApps"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "app": "AM Fix It",
+  "version": "0.6.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T15:00:00+00:00",
+  "problem": "bluetooth",
+  "note": "Windows didn't say whether Bluetooth is on.",
+  "bluetooth": {
+    "adapters": [
+      {
+        "instanceId": "USB\\VID_8087&PID_0026\\5&2C1D3A7&0&10",
+        "name": "Intel(R) Wireless Bluetooth(R)",
+        "problemCode": 0
+      }
+    ],
+    "paired": [
+      {
+        "name": "Bluetooth device 1",
+        "connected": true
+      }
+    ],
+    "radio": "Unknown",
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "bt.adapter",
+      "state": "Fine"
+    },
+    {
+      "id": "bt.service",
+      "state": "Fine"
+    },
+    {
+      "id": "bt.radio",
+      "state": "CantTell"
+    },
+    {
+      "id": "bt.devices",
+      "state": "Fine"
+    }
+  ]
+}

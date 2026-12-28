@@ -17,4 +17,7 @@ public interface IDialogService
 
     /// <summary>Opens the list of past fixes.</summary>
     void ShowHistory(ViewModels.HistoryViewModel history);
+
+    /// <summary>Opens the Wi-Fi watch beside the main window and starts it. Closing it stops the watch.</summary>
+    void ShowWifiWatch(ViewModels.WifiWatchViewModel watch);
 }

@@ -1,3 +1,5 @@
+using AMFixIt.Core.Bluetooth;
+using AMFixIt.Core.Microphone;
 using AMFixIt.Core.Sound;
 
 namespace AMFixIt.Core.Fixing;
@@ -13,6 +15,8 @@ public static class FixText
         "Choose the problem. AM Fix It checks the likely causes one by one, tells you what it found and asks before it changes anything.";
 
     public const string NotReady = "Not ready yet";
+
+    public const string ProScreen = "Pro";
 
     public const string Back = "Back";
 
@@ -132,5 +136,13 @@ public static class FixText
         public const string Camera = "Camera not working";
 
         public const string CameraDescription = "Video calls show a black picture, or no camera is found.";
+
+        public const string Microphone = MicText.Heading;
+
+        public const string MicrophoneDescription = "People on calls can't hear you, or no microphone is found.";
+
+        public const string Bluetooth = BluetoothText.Heading;
+
+        public const string BluetoothDescription = "Headphones, a mouse or a speaker won't connect.";
     }
 }

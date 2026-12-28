@@ -1,0 +1,30 @@
+# Trying AM Fix It by hand
+
+The automated tests run on every push. These are the checks worth doing yourself on a real PC, because the build server has no speakers, printer, Wi-Fi or camera.
+
+Get the latest build from the **Actions** tab: open the newest "Build and test" run and download **AMFixIt-exe** from the bottom of its Summary page.
+
+Each fault below can be caused on purpose on any PC, whatever its hardware. Cause it, open AM Fix It, check it finds the fault, click **Fix**, check it says "Fixed", then try **Undo** where there is one. If AM Fix It gets one wrong, click **Save details for support** and keep the file: it can be turned into a test.
+
+## Version 0.1 (phase 1): sound
+
+Before you start, open Settings > System > Sound next to AM Fix It.
+
+1. **Opens without asking for administrator permission.** Double-click `AMFixIt.exe`. You may see the blue SmartScreen box (More info, Run anyway). You shouldn't see the "allow this app to make changes" box.
+2. **The first screen** lists No sound, Printer won't print, No Wi-Fi or internet and Camera not working. Only No sound opens. The others say "Not ready yet".
+3. **All fine.** With sound working, choose **No sound**. Every line says "Looks fine". **Play a test sound**: you hear two notes and it asks whether you heard them. Answer **No** and it explains what to try.
+4. **Muted** (`TurnUpOutput`). Mute with the keyboard or the taskbar. **Check again**: Volume says "Needs fixing". Click **Turn it up**, say yes. It unmutes and says "Fixed". **Undo** mutes it again.
+5. **Too quiet** (`TurnUpOutput`). Set the volume to 1 or 2. It finds it, and **Turn it up** sets it to 50. **Undo** puts it back.
+6. **A muted program** (`TurnUpApp`). Play a video in a browser, open Settings > System > Sound > Volume mixer and mute the browser. **Check again**: the browser is listed as muted. **Turn it up** unmutes only that one. **Undo** mutes it again.
+7. **Wrong output** (`ChooseOutput`). With headphones plugged in or Bluetooth headphones connected, choose the speakers in Sound settings. It says the headphones are connected but sound is going elsewhere, as "Worth a look". **Use** switches to them. **Undo** switches back. If you have a monitor with HDMI or DisplayPort, choose it as the output: it says many monitors have no speakers.
+8. **Output switched off** (`SwitchOnOutput`). In Settings > System > Sound > More sound settings, right-click the speakers and choose Disable (do it for every output if there's more than one). **Check again**: it says nothing is there to play through, with **Switch it on**. **Undo** switches it off again, so switch it back on yourself afterwards.
+9. **Sound card switched off** (`SwitchOnDevice`). In Device Manager, open Sound, video and game controllers, right-click the sound card and choose Disable device. **Check again**: it says the card is switched off, and the button says Windows will ask for permission. Click it and choose **Yes** when Windows asks. The card comes back and it says "Fixed".
+10. **Say no to Windows.** Disable the card again, click the fix and choose **No** when Windows asks. It says nothing was changed. Switch the card back on.
+11. **Sound service stopped** (`RestartSoundService`). Open Services, find Windows Audio and click Stop. **Check again**: Windows' sound service says "Needs fixing". **Restart it**, say yes to Windows, and it says "Fixed".
+12. **Not now.** Cause any fault, click its fix and choose **Not now**. Nothing changes.
+13. **Save details for support.** Click it and save the file to Documents. Open it in Notepad: it lists the outputs, devices and programs, and Bluetooth headphones are "Bluetooth device 1" rather than their real name.
+14. **Test mode.** Run `AMFixIt.exe --dry-run`, cause a fault and fix it. It says test mode is on and nothing changes.
+15. **Undo after closing.** Fix something that can be undone, close AM Fix It, open it again and choose No sound. The Undo bar is still there.
+16. **Log.** **View log** has a line for every check and every fix.
+
+Note anything that looks wrong, with what Sound settings showed at the time.

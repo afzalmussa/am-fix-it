@@ -1,0 +1,32 @@
+using System.Windows;
+using AMFixIt.Views;
+using Microsoft.Win32;
+
+namespace AMFixIt.Services;
+
+public sealed class DialogService : IDialogService
+{
+    public void ShowMessage(string title, string message) => MessageWindow.Show(ActiveWindow(), title, message);
+
+    public bool Confirm(string heading, string body, string yesText, string noText) =>
+        // The main (default) button is the safe "no", so pressing Enter never starts anything.
+        ChoiceWindow.Show(ActiveWindow(), new Choice(heading, body, PrimaryText: noText, SecondaryText: yesText)) == ChoiceResult.Secondary;
+
+    public string? AskWhereToSave(string title, string suggestedName)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = title,
+            FileName = suggestedName,
+            DefaultExt = ".json",
+            Filter = "Support details (*.json)|*.json",
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            AddExtension = true,
+            OverwritePrompt = true,
+        };
+        return dialog.ShowDialog(ActiveWindow()) == true ? dialog.FileName : null;
+    }
+
+    private static Window? ActiveWindow() =>
+        Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
+}

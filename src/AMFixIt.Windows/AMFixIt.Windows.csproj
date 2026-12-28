@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Real Windows implementations of the service interfaces in AMFixIt.Core. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>AMFixIt.Windows</RootNamespace>
+    <!-- The generated code that calls Device Manager's functions needs this. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AMFixIt.Core\AMFixIt.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reads Device Manager's list of devices. -->
+    <PackageReference Include="System.Management" Version="10.0.16" />
+    <!-- Reads and restarts Windows' sound services. -->
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AMFixIt.UI.Tests" />
+  </ItemGroup>
+
+</Project>

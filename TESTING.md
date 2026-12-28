@@ -122,3 +122,14 @@ All three are Pro. Switch Pro on first, except for step 1. A laptop with a micro
 14. **Bluetooth switched off in Device Manager** (`SwitchOnDevice`). Open Bluetooth in Device Manager, right-click the PC's own Bluetooth (usually Intel, Realtek, MediaTek or Qualcomm, not a device you paired) and choose Disable device. **Check again**, **Switch it on**, say yes, and Bluetooth comes back.
 15. **Save details for support.** Save Bluetooth details and open them in Notepad: paired devices are "Bluetooth device 1" and so on, never their own names.
 16. **Wi-Fi watch.** On **No Wi-Fi or internet**, click **Watch the Wi-Fi**. A window opens and says it's watching. Leave it for 2 minutes, then switch Wi-Fi off for a minute and on again. Within 30 seconds of switching off it says "not connected". After it's back, it lists 1 drop-out with its time. **Save report** saves a text file that lists it. **Stop watching** stops, and closing the window stops it too.
+
+## Version 0.9 (phase 7): the trial
+
+Nothing new to break on purpose. Before sending it out, follow [docs/trial.md](docs/trial.md):
+
+1. **Version.** The bottom of the window says Version 0.9.0, or the trial tag's version.
+2. **Download.** The pre-release's `AMFixIt.exe` matches its `.sha256` file, and the Releases page's main download still points at the last full release.
+3. **First run on a new PC.** On a PC that has never had AM Fix It, the SmartScreen message appears and **More info**, **Run anyway** opens the app, as the tester message says.
+4. **Every screen opens** in the free version and with a tester's Pro key.
+5. **A support file from each screen** opens in Notepad and has no names, network names or addresses in it.
+

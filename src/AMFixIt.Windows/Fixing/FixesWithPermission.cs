@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Logging;
+using AMFixIt.Windows.Camera;
 using AMFixIt.Windows.Internet;
 using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
@@ -23,6 +24,7 @@ internal sealed partial class FixesWithPermission(IAppLog log)
         { Kind: FixKind.SwitchOnDevice, Target: { } id } => SwitchOn(id),
         { Kind: FixKind.RestartWifiService } => RestartWifi(),
         { Kind: FixKind.RenewAddress, Target: { } id } => Renew(id),
+        { Kind: FixKind.AllowCameraForPc } => AllowCamera(),
         { Kind: FixKind.RestartPrintService } => RestartPrinting(clearQueue: false),
         { Kind: FixKind.ClearPrintQueue } => RestartPrinting(clearQueue: true),
         { Kind: FixKind.ResumePrinter, Target: { } name } => WithPrinter(name, printer => Number(printer.InvokeMethod("Resume", null)) == 0, "Carried on printing"),
@@ -168,6 +170,23 @@ internal sealed partial class FixesWithPermission(IAppLog log)
 
     /// <summary>Only these kinds of device can be switched on: sound, network and camera.</summary>
     private static readonly string[] DeviceClasses = ["MEDIA", "Net", "Camera", "Image"];
+
+    /// <summary>Switches on Camera access for everyone, the same value Settings writes. Rules set by an organisation are left alone.</summary>
+    private FixOutcome AllowCamera()
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.LocalMachine.CreateSubKey(WindowsCameraSystem.ConsentKey);
+            key.SetValue("Value", "Allow", Microsoft.Win32.RegistryValueKind.String);
+            log.Info("Switched on camera access for the PC.");
+            return FixOutcome.Done;
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+        {
+            log.Error("Couldn't switch on camera access.", ex);
+            return FixOutcome.Failed;
+        }
+    }
 
     private FixOutcome RestartWifi()
     {

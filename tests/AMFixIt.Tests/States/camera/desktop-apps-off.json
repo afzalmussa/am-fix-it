@@ -1,0 +1,38 @@
+{
+  "app": "AM Fix It",
+  "version": "0.4.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T14:00:00+00:00",
+  "problem": "camera",
+  "note": "Programs such as Zoom can't use the camera.",
+  "camera": {
+    "devices": [
+      {
+        "instanceId": "USB\\VID_0BDA&PID_565A&MI_00\\6&2F1C3B7&0&0000",
+        "name": "Integrated Webcam",
+        "problemCode": 0
+      }
+    ],
+    "blockedByRule": false,
+    "forPc": "Allowed",
+    "forApps": "Allowed",
+    "forDesktopApps": "Denied",
+    "deniedApps": [],
+    "inUseBy": []
+  },
+  "found": [
+    {
+      "id": "camera.devices",
+      "state": "Fine"
+    },
+    {
+      "id": "camera.apps",
+      "state": "Fine"
+    },
+    {
+      "id": "camera.desktop",
+      "state": "Problem",
+      "fix": "AllowCameraForDesktopApps"
+    }
+  ]
+}

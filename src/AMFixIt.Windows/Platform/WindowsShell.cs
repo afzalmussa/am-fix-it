@@ -21,7 +21,8 @@ public sealed class WindowsShell(IAppLog log) : IShell
 
     public void OpenSettings(string address)
     {
-        if (address.StartsWith("ms-settings:", StringComparison.OrdinalIgnoreCase) || address.Equals("ms-availablenetworks:", StringComparison.OrdinalIgnoreCase))
+        if (address.StartsWith("ms-settings:", StringComparison.OrdinalIgnoreCase) || address.Equals("ms-availablenetworks:", StringComparison.OrdinalIgnoreCase)
+            || address.Equals("microsoft.windows.camera:", StringComparison.OrdinalIgnoreCase))
         {
             Start(address);
         }

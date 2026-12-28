@@ -8,7 +8,7 @@ AM Fix It finds out why something on a Windows PC isn't working and fixes what W
 
 **[Download AMFixIt.exe](https://github.com/afzalmussa/am-fix-it/releases/latest/download/AMFixIt.exe)**, the latest version. There's nothing to install.
 
-Version 0.3 does sound, printers, and Wi-Fi and internet. Camera follows.
+Version 0.4 does all four: sound, printers, Wi-Fi and internet, and the camera.
 
 ## How it works
 
@@ -67,13 +67,25 @@ AM Fix It works along the connection from the PC outwards and stops at the first
 
 When the fault is the router or the internet provider, AM Fix It says so and what to try.
 
+## Camera not working
+
+AM Fix It checks the camera in Device Manager, then each of Windows' camera privacy switches in turn: a rule set by an organisation, Camera access for the PC, "Let apps access your camera", "Let desktop apps access your camera", and any app switched off on its own. It also says which programs are using the camera now, as some won't share it. **Open the Camera app** shows whether it works.
+
+| Fix | What it does | Undo |
+| --- | --- | --- |
+| Allow it (apps, programs or one app) | Switches the privacy switch back on | Yes |
+| Switch it on (Camera access) | Switches on camera access for everyone on the PC. Windows asks for permission | No |
+| Switch it on (camera) | Switches the camera back on in Device Manager. Windows asks for permission | No |
+
+A sliding cover or a camera key on the keyboard can't be seen from Windows, so AM Fix It always mentions them.
+
 ## What AM Fix It never does
 
-It never uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
+It never changes rules set by an organisation, uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
 
 ## If it gets something wrong
 
-**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on, a printer shared from another PC is saved as "PC 1" rather than that PC's name, and Wi-Fi network names and addresses aren't read at all. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
+**Save details for support** saves a small file listing what AM Fix It read from Windows, with nothing personal in it. Bluetooth devices, which are often named after their owners, are saved as "Bluetooth device 1" and so on, a printer shared from another PC is saved as "PC 1" rather than that PC's name, Wi-Fi network names and addresses aren't read at all, and programs that used the camera are saved by name only. Email it to contact@amsoftware.uk and it becomes a test, so the next version gets that PC right.
 
 ## Is it safe to use?
 

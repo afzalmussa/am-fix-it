@@ -17,5 +17,5 @@ public static class PermissionRules
 {
     public static bool IsAllowed(FixKind kind) => kind is FixKind.SwitchOnDevice or FixKind.RestartSoundService
         or FixKind.ResumePrinter or FixKind.UsePrinterOnline or FixKind.ClearPrintQueue or FixKind.RestartPrintService
-        or FixKind.RestartWifiService or FixKind.RenewAddress;
+        or FixKind.RestartWifiService or FixKind.RenewAddress or FixKind.AllowCameraForPc;
 }

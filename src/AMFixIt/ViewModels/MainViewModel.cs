@@ -1,8 +1,10 @@
 using System.IO;
 using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Licensing;
 using AMFixIt.Core.Logging;
 using AMFixIt.Core.Platform;
+using AMFixIt.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -32,11 +34,20 @@ public sealed partial class MainViewModel : ObservableObject
 
     private readonly IAppLog _log;
     private readonly IShell _shell;
+    private readonly LicenceManager? _licence;
+    private readonly IDialogService? _dialogs;
+    private readonly AppSettings _settings;
 
-    public MainViewModel(IAppLog log, IShell shell, AppOptions options, IReadOnlyList<ProblemChoice> problems)
+    /// <param name="licence">Left out in tests that aren't about the licence: the header then says nothing about it.</param>
+    public MainViewModel(IAppLog log, IShell shell, AppOptions options, IReadOnlyList<ProblemChoice> problems,
+        LicenceManager? licence = null, IDialogService? dialogs = null, AppSettings? settings = null)
     {
         _log = log;
         _shell = shell;
+        _licence = licence;
+        _dialogs = dialogs;
+        _settings = settings ?? new AppSettings();
+        _screens = problems.Select(p => p.Screen).OfType<ProblemViewModel>().ToList();
         IsDryRun = options.DryRun;
         Problems = problems
             .Select(p => new ProblemTileViewModel(p.Title, p.Description, p.Screen is { } screen ? new AsyncRelayCommand(() => OpenAsync(screen)) : null))
@@ -52,6 +63,80 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsDryRun { get; }
 
     public IReadOnlyList<ProblemTileViewModel> Problems { get; }
+
+    private readonly IReadOnlyList<ProblemViewModel> _screens;
+
+    public bool HasLicence => _licence is not null;
+
+    /// <summary>"Free version" or "Pro", shown in the header.</summary>
+    public string LicenceStatusText => _licence is null ? "" : LicenceText.Badge(_licence.Current);
+
+    public bool IsPro => _licence?.Current.IsPro == true;
+
+    public bool CanGetPro => HasLicence && !IsPro && _settings.HasCheckoutUrl;
+
+    /// <summary>Call once the window is ready, so the header and the Fix buttons follow the licence.</summary>
+    public void FollowLicence()
+    {
+        if (_licence is null)
+        {
+            return;
+        }
+
+        // The background licence check can change it from another thread, and the Fix buttons must change on the window's.
+        var window = SynchronizationContext.Current;
+        _licence.Changed += () =>
+        {
+            if (window is not null && SynchronizationContext.Current != window)
+            {
+                window.Post(_ => Follow(), null);
+                return;
+            }
+
+            Follow();
+        };
+
+        void Follow()
+        {
+            OnPropertyChanged(nameof(LicenceStatusText));
+            OnPropertyChanged(nameof(IsPro));
+            OnPropertyChanged(nameof(CanGetPro));
+            foreach (var screen in _screens)
+            {
+                screen.ProChanged();
+            }
+        }
+    }
+
+    [RelayCommand]
+    private void EnterLicenceKey()
+    {
+        _log.Info("The person opened the licence window.");
+        _dialogs?.ShowLicence();
+    }
+
+    [RelayCommand]
+    private void GetPro()
+    {
+        if (_settings is { HasCheckoutUrl: true, CheckoutUrl: { } address })
+        {
+            _log.Info("The person opened the Pro checkout page.");
+            _shell.OpenWebsite(address.Trim());
+        }
+    }
+
+    /// <summary>Checks the licence online if it's due, in the background so the window isn't held up.</summary>
+    public Task CheckLicenceInBackground() => _licence is null ? Task.CompletedTask : Task.Run(async () =>
+    {
+        try
+        {
+            await _licence.CheckIfDueAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _log.Warning("The licence check didn't finish.", ex);
+        }
+    });
 
     /// <summary>The problem's screen, or null for the list of problems.</summary>
     [ObservableProperty]

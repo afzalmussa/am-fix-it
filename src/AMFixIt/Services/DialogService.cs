@@ -6,6 +6,16 @@ namespace AMFixIt.Services;
 
 public sealed class DialogService : IDialogService
 {
+    public ViewModels.LicenceViewModel? Licence { get; set; }
+
+    public void ShowLicence()
+    {
+        if (Licence is not null)
+        {
+            new LicenceWindow { DataContext = Licence, Owner = ActiveWindow() }.ShowDialog();
+        }
+    }
+
     public void ShowMessage(string title, string message) => MessageWindow.Show(ActiveWindow(), title, message);
 
     public bool Confirm(string heading, string body, string yesText, string noText) =>

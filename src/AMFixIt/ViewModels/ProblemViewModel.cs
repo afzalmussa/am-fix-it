@@ -34,8 +34,17 @@ public sealed partial class ProblemViewModel : ObservableObject
     private readonly IAppLog _log;
     private readonly TimeProvider _clock;
 
-    public ProblemViewModel(IProblem problem, IReadOnlyList<ProblemAction> actions, LastFix lastFix, IDialogService dialogs, IAppLog log, TimeProvider? clock = null)
+    private readonly IProGate _pro;
+    private readonly Action? _getPro;
+    private IReadOnlyList<Finding> _found = [];
+
+    /// <param name="pro">Whether Pro is on. Left out, every fix can be made.</param>
+    /// <param name="getPro">Opens the licence window, for "Fix it with Pro".</param>
+    public ProblemViewModel(IProblem problem, IReadOnlyList<ProblemAction> actions, LastFix lastFix, IDialogService dialogs, IAppLog log,
+        TimeProvider? clock = null, IProGate? pro = null, Action? getPro = null)
     {
+        _pro = pro ?? new AlwaysPro();
+        _getPro = getPro;
         _problem = problem;
         _lastFix = lastFix;
         _dialogs = dialogs;
@@ -122,11 +131,8 @@ public sealed partial class ProblemViewModel : ObservableObject
         try
         {
             var found = await _problem.CheckAsync();
-            Findings.Clear();
-            foreach (var finding in found)
-            {
-                Findings.Add(new FindingViewModel(finding, FixAsync));
-            }
+            _found = found;
+            ShowFindings();
 
             SummaryText = _problem.Summary(found);
             return found;
@@ -134,6 +140,7 @@ public sealed partial class ProblemViewModel : ObservableObject
         catch (Exception ex)
         {
             _log.Error($"The {_problem.Name} check didn't finish.", ex);
+            _found = [];
             Findings.Clear();
             SummaryText = _problem.CouldntReadText;
             return null;
@@ -144,10 +151,29 @@ public sealed partial class ProblemViewModel : ObservableObject
         }
     }
 
+    private void ShowFindings()
+    {
+        Findings.Clear();
+        foreach (var finding in _found)
+        {
+            Findings.Add(new FindingViewModel(finding, FixAsync, finding.Fix is { } fix && ProFixes.IsPro(fix.Kind) && !_pro.IsPro));
+        }
+    }
+
+    /// <summary>Call when Pro is switched on or off, so the buttons change without checking again.</summary>
+    public void ProChanged() => ShowFindings();
+
     private async Task FixAsync(FindingViewModel row)
     {
         if (row.Finding.Fix is not { } fix || IsBusy)
         {
+            return;
+        }
+
+        if (row.NeedsPro)
+        {
+            _log.Info($"The person clicked {fix.Kind}, which needs Pro.");
+            _getPro?.Invoke();
             return;
         }
 

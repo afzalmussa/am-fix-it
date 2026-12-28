@@ -63,6 +63,10 @@ internal sealed class FakeDialogs : IDialogService
     }
 
     public string? AskWhereToSave(string title, string suggestedName) => SaveTo;
+
+    public int LicenceShown { get; private set; }
+
+    public void ShowLicence() => LicenceShown++;
 }
 
 /// <summary>Sound settings in memory. Fixes change the state the way Windows would.</summary>

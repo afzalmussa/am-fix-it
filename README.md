@@ -79,6 +79,12 @@ AM Fix It checks the camera in Device Manager, then each of Windows' camera priv
 
 A sliding cover or a camera key on the keyboard can't be seen from Windows, so AM Fix It always mentions them.
 
+## Free and Pro
+
+The free version runs every check and does the fixes you could click yourself in Settings: choosing a printer or speakers, unmuting, un-pausing a printer, switching Wi-Fi on, turning off a proxy and the camera privacy switches. For the fixes that need Windows' permission it says how to do them yourself, step by step.
+
+AM Fix It Pro does those for you: restarting the sound, print and Wi-Fi services, clearing the print queue, turning off offline mode, asking the router for a new address, making Windows look up websites again, switching devices back on, and Camera access for the PC. It's a one-off payment of £39.99, with no subscription, for up to 3 PCs. **Get Pro** at the top of the window buys it, and **Enter licence key** switches it on.
+
 ## What AM Fix It never does
 
 It never changes rules set by an organisation, uninstalls devices or deletes drivers, runs Windows' Network reset, forgets Wi-Fi networks, reads Wi-Fi passwords, changes the firewall, antivirus or Windows Update settings, or downloads drivers. AM Update does the drivers.
@@ -89,11 +95,11 @@ It never changes rules set by an organisation, uninstalls devices or deletes dri
 
 ## Is it safe to use?
 
-AM Fix It opens as you, not as administrator. It only asks Windows for permission for the fixes listed above, and the part that has permission only accepts those fixes. Everything it does is written to a log, which **View log** opens.
+AM Fix It opens as you, not as administrator. It only asks Windows for permission for the fixes listed above, and the part that has permission only accepts those fixes. Everything it does is written to a log, which **View log** opens. Checking a Pro licence sends only the key, AM Software's account number and a random name for the PC to Polar, AM Software's payment provider.
 
 ## Building it
 
-You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, and [docs/design.md](docs/design.md) explains the decisions.
+You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. The Pro licence settings are in `src/AMFixIt.Core/Configuration/appsettings.json`, which holds no secret, and a Debug build run with `AMFIXIT_DEV_PRO=1` shows Pro without a key. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, and [docs/design.md](docs/design.md) explains the decisions.
 
 ## Licence
 

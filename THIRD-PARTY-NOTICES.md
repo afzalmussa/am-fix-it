@@ -19,6 +19,11 @@ https://github.com/dotnet/runtime
 Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.
 https://github.com/dotnet/runtime
 
+## System.Security.Cryptography.ProtectedData
+
+Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.
+https://github.com/dotnet/runtime
+
 ## CommunityToolkit.Mvvm
 
 Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.

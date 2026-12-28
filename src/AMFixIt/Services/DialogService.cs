@@ -18,18 +18,25 @@ public sealed class DialogService : IDialogService
 
     public void ShowMessage(string title, string message) => MessageWindow.Show(ActiveWindow(), title, message);
 
+    public void ShowHistory(ViewModels.HistoryViewModel history)
+    {
+        history.Load();
+        new HistoryWindow { DataContext = history, Owner = ActiveWindow() }.ShowDialog();
+    }
+
     public bool Confirm(string heading, string body, string yesText, string noText) =>
         // The main (default) button is the safe "no", so pressing Enter never starts anything.
         ChoiceWindow.Show(ActiveWindow(), new Choice(heading, body, PrimaryText: noText, SecondaryText: yesText)) == ChoiceResult.Secondary;
 
     public string? AskWhereToSave(string title, string suggestedName)
     {
+        var report = suggestedName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase);
         var dialog = new SaveFileDialog
         {
             Title = title,
             FileName = suggestedName,
-            DefaultExt = ".json",
-            Filter = "Support details (*.json)|*.json",
+            DefaultExt = report ? ".txt" : ".json",
+            Filter = report ? "Report (*.txt)|*.txt" : "Support details (*.json)|*.json",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             AddExtension = true,
             OverwritePrompt = true,

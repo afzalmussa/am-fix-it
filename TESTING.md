@@ -89,3 +89,15 @@ The header now shows Free version, **Get Pro** and **Enter licence key**. You ne
 5. **Activations.** The licence window says it's used on 1 of 3 PCs. **Remove this PC** puts it back to Free and frees the space.
 6. **Wrong key.** An AM Update or AM New PC Pro key says it's for a different product. A made-up key says it wasn't recognised.
 7. **Test mode.** `AMFixIt.exe --dry-run` lets every fix be tried without Pro, and changes nothing.
+
+## Version 0.6 (phase 6, part 1): Fix it for me, reports and past fixes
+
+These need Pro switched on, except step 4.
+
+1. **Fix it for me.** Stop Windows Audio and mute the volume. Choose **No sound**: only the service line shows a problem, as it hides the rest. Click **Fix it for me** and say **Fix everything**. Windows asks for permission once. Afterwards it says both the sound service and the volume were fixed, and sound plays.
+2. **It stops when told no.** Stop Windows Audio again, click **Fix it for me**, and say **No** when Windows asks. It stops and says nothing was changed.
+3. **Worth a look is left alone.** Choose a monitor as the sound output with headphones plugged in, then **Fix it for me**. The button isn't shown, as there's nothing that needs fixing.
+4. **Free version.** Remove Pro from this PC. **Fix it for me (Pro)**, **Save a report (Pro)** and **Past fixes (Pro)** each open the licence window and do nothing else.
+5. **Save a report.** On any screen, **Save a report** and save it to Documents. Open it in Notepad: it lists each check and what was changed today, in plain words.
+6. **Past fixes.** **Past fixes** at the bottom of the window lists every fix, newest first, across all four problems, with when it was made. Choose Print to PDF as in 0.2 step 2, fix it, then mute the volume and fix that. In Past fixes, **Undo** on the printer one puts Print to PDF back even though it wasn't the last fix. It then shows as undone with no Undo button.
+7. **After closing.** Close AM Fix It and open it again: Past fixes still lists everything.

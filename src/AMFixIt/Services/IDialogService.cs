@@ -14,4 +14,7 @@ public interface IDialogService
 
     /// <summary>Opens the licence window, where a key is entered or Pro is bought.</summary>
     void ShowLicence();
+
+    /// <summary>Opens the list of past fixes.</summary>
+    void ShowHistory(ViewModels.HistoryViewModel history);
 }

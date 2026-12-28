@@ -83,7 +83,7 @@ A sliding cover or a camera key on the keyboard can't be seen from Windows, so A
 
 The free version runs every check and does the fixes you could click yourself in Settings: choosing a printer or speakers, unmuting, un-pausing a printer, switching Wi-Fi on, turning off a proxy and the camera privacy switches. For the fixes that need Windows' permission it says how to do them yourself, step by step.
 
-AM Fix It Pro does those for you: restarting the sound, print and Wi-Fi services, clearing the print queue, turning off offline mode, asking the router for a new address, making Windows look up websites again, switching devices back on, and Camera access for the PC. It's a one-off payment of £39.99, with no subscription, for up to 3 PCs. **Get Pro** at the top of the window buys it, and **Enter licence key** switches it on.
+AM Fix It Pro does those for you: restarting the sound, print and Wi-Fi services, clearing the print queue, turning off offline mode, asking the router for a new address, making Windows look up websites again, switching devices back on, and Camera access for the PC. It adds **Fix it for me**, which fixes each problem in turn and checks again after each, **Save a report** to send to whoever helps you, and **Past fixes**, which lists every fix with Undo on any that can be undone. It's a one-off payment of £39.99, with no subscription, for up to 3 PCs. **Get Pro** at the top of the window buys it, and **Enter licence key** switches it on.
 
 ## What AM Fix It never does
 

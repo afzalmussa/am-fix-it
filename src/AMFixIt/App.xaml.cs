@@ -93,17 +93,18 @@ public partial class App : Application
         var sound = new WindowsSoundSystem(log);
         var permission = new PermissionHelper(Environment.ProcessPath ?? "AMFixIt.exe", log);
         var lastFix = new LastFix(AppPaths.LastFix, log);
+        var history = new FixHistory(AppPaths.History, log);
         var soundScreen = new ProblemViewModel(
             new SoundProblem(sound, new SoundFixes(sound, permission, log, dryRun: options.DryRun), log),
             SoundActions.Make(new WindowsTestSound(), dialogs, shell, log),
-            lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
+            lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var printers = new WindowsPrinterSystem(log);
         var printerProblem = new PrinterProblem(printers, new PrinterFixes(printers, permission, log, dryRun: options.DryRun), log);
-        var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
+        var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var net = new WindowsNetSystem(log);
-        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
+        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var camera = new WindowsCameraSystem(log);
-        var cameraScreen = new ProblemViewModel(new CameraProblem(camera, new CameraFixes(camera, permission, log, dryRun: options.DryRun), log), CameraActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
+        var cameraScreen = new ProblemViewModel(new CameraProblem(camera, new CameraFixes(camera, permission, log, dryRun: options.DryRun), log), CameraActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence, history: history);
         var screens = new[] { soundScreen, printerScreen, netScreen, cameraScreen };
 
         var window = new MainWindow
@@ -114,7 +115,7 @@ public partial class App : Application
                 new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printerScreen),
                 new(FixText.Problems.Internet, FixText.Problems.InternetDescription, netScreen),
                 new(FixText.Problems.Camera, FixText.Problems.CameraDescription, cameraScreen),
-            ], licence, dialogs, settings),
+            ], licence, dialogs, settings, new HistoryViewModel(history, screens, log)),
         };
         MainWindow = window;
         window.Closing += (_, args) =>

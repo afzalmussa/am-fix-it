@@ -15,5 +15,8 @@ public static class AppPaths
     /// <summary>The Pro licence, encrypted so only this Windows account can read it.</summary>
     public static string Licence => Path.Combine(DataRoot, "licence.dat");
 
+    /// <summary>Every fix made, for Pro's history.</summary>
+    public static string History => Path.Combine(DataRoot, "history.json");
+
     public static string Logs => Path.Combine(DataRoot, "logs");
 }

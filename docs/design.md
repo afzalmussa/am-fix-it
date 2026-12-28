@@ -110,3 +110,11 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **Test mode** treats every fix as available, so the whole app can be tried without a key, as it changes nothing.
 
+## Phase 6, part 1: Fix it for me, reports and past fixes
+
+**Fix it for me picks again after every fix.** The checks stop at the first broken link, so fixing one often uncovers the next. It asks once, then fixes the first problem that has a fix, checks again, and repeats, never trying the same check twice. It stops at the first fix that doesn't happen, such as a no to Windows. "Worth a look" is never touched, as it may be on purpose. Each fix still says "Fixed" only if checking again agrees.
+
+**Past fixes are always recorded,** in `history.json`, the newest 200. The free version only shows the last one, as the Undo bar. Pro lists them all and can undo any that can be undone, even if it wasn't the last. Undoing an old fix puts back what was there before that fix, which the history says.
+
+**The report is plain text,** what the screen showed and what was changed today, so it can be read on a phone. It's for a person helping, while "Save details for support" stays the file for AM Software.
+

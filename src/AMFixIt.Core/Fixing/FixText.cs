@@ -78,6 +78,41 @@ public static class FixText
 
     public const string SaveFailed = "The file couldn't be saved there. Try your Documents folder.";
 
+    // Fix it for me (Pro).
+    public const string FixAll = "Fix it for me";
+
+    public const string FixAllHeading = "Fix everything?";
+
+    public const string FixAllBody =
+        "AM Fix It will fix each problem it finds, one at a time, checking again after each one, and stop if anything doesn't go to plan. " +
+        "Windows may ask for permission more than once. Things marked \"Worth a look\" are left alone, as they may be how you want them.";
+
+    public const string FixAllYes = "Fix everything";
+
+    public static string FixedAll(IReadOnlyList<string> fixedTitles, IReadOnlyList<string> stillWrong) => (fixedTitles.Count, stillWrong.Count) switch
+    {
+        (0, 0) => "There was nothing AM Fix It could fix here.",
+        (_, 0) => $"Fixed: {string.Join(", ", fixedTitles)}. AM Fix It checked again and everything it could fix now looks fine.",
+        (0, _) => $"AM Fix It tried, but {string.Join(", ", stillWrong)} still isn't right. Look at each line for what to try next.",
+        _ => $"Fixed: {string.Join(", ", fixedTitles)}. {string.Join(", ", stillWrong)} still isn't right. Look at that line for what to try next.",
+    };
+
+    // Report (Pro).
+    public const string SaveReport = "Save a report";
+
+    public const string SaveReportHeading = "Save a report";
+
+    public static string ReportSaved(string file) =>
+        $"Saved {file}. It says what AM Fix It found and what it changed, in words anyone can read. You can email it to whoever helps you with your PC.";
+
+    // History (Pro).
+    public const string History = "Past fixes";
+
+    public const string HistoryEmpty = "No fixes yet.";
+
+    public static string HistoryLine(HistoryEntry entry) =>
+        $"{(entry.Worked ? "Fixed" : entry.Outcome == FixOutcome.Done ? "Tried" : "Didn't happen")}: {entry.Title}" + (entry.Undone ? " (undone)" : "");
+
     public const string SupportEmail = "contact@amsoftware.uk";
 
     public static class Problems

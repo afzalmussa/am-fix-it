@@ -102,6 +102,8 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                     <Button Content="Check again" Style="{StaticResource SecondaryButton}" Margin="0,0,12,8" Command="{Binding CheckAgainCommand}" />
+                    <Button Content="{Binding FixAllText}" Style="{StaticResource PrimaryButton}" Margin="0,0,12,8" Command="{Binding FixAllCommand}"
+                            Visibility="{Binding CanFixAll, Converter={StaticResource BoolToVisibility}}" />
                 </WrapPanel>
 
                 <Border Background="{StaticResource WarningBackgroundBrush}" BorderBrush="{StaticResource WarningBorderBrush}" BorderThickness="1"
@@ -114,8 +116,10 @@
                     <ItemsControl ItemsSource="{Binding Findings}" ItemTemplate="{StaticResource FindingRow}" Focusable="False" />
                 </Border>
 
-                <Button Content="Save details for support" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,16,0,0"
-                        Command="{Binding SaveDetailsCommand}" />
+                <WrapPanel Margin="0,16,0,0">
+                    <Button Content="{Binding SaveReportText}" Style="{StaticResource LinkButton}" Margin="0,0,24,0" Command="{Binding SaveReportCommand}" />
+                    <Button Content="Save details for support" Style="{StaticResource LinkButton}" Command="{Binding SaveDetailsCommand}" />
+                </WrapPanel>
             </StackPanel>
         </Grid>
     </ScrollViewer>

@@ -78,6 +78,8 @@
                     <Button Content="amsoftware.uk" Style="{StaticResource LinkButton}" Command="{Binding OpenWebsiteCommand}" Padding="0,6" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{Binding HistoryText}" Style="{StaticResource LinkButton}" Command="{Binding OpenHistoryCommand}" Margin="0,0,16,0"
+                            Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}" />
                     <Button Content="View log" Style="{StaticResource LinkButton}" Command="{Binding ViewLogCommand}" Margin="0,0,16,0" />
                     <TextBlock Text="{Binding VersionText}" Style="{StaticResource MutedText}" FontSize="14" VerticalAlignment="Center" />
                 </StackPanel>

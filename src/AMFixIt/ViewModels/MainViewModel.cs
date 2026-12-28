@@ -40,8 +40,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <param name="licence">Left out in tests that aren't about the licence: the header then says nothing about it.</param>
     public MainViewModel(IAppLog log, IShell shell, AppOptions options, IReadOnlyList<ProblemChoice> problems,
-        LicenceManager? licence = null, IDialogService? dialogs = null, AppSettings? settings = null)
+        LicenceManager? licence = null, IDialogService? dialogs = null, AppSettings? settings = null, HistoryViewModel? history = null)
     {
+        _history = history;
         _log = log;
         _shell = shell;
         _licence = licence;
@@ -65,6 +66,29 @@ public sealed partial class MainViewModel : ObservableObject
     public IReadOnlyList<ProblemTileViewModel> Problems { get; }
 
     private readonly IReadOnlyList<ProblemViewModel> _screens;
+    private readonly HistoryViewModel? _history;
+
+    public bool HasHistory => _history is not null;
+
+    public string HistoryText => IsPro ? FixText.History : $"{FixText.History} (Pro)";
+
+    [RelayCommand]
+    private void OpenHistory()
+    {
+        if (_history is null)
+        {
+            return;
+        }
+
+        if (!IsPro)
+        {
+            _log.Info("The person clicked Past fixes, which needs Pro.");
+            _dialogs?.ShowLicence();
+            return;
+        }
+
+        _dialogs?.ShowHistory(_history);
+    }
 
     public bool HasLicence => _licence is not null;
 
@@ -101,6 +125,7 @@ public sealed partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(LicenceStatusText));
             OnPropertyChanged(nameof(IsPro));
             OnPropertyChanged(nameof(CanGetPro));
+            OnPropertyChanged(nameof(HistoryText));
             foreach (var screen in _screens)
             {
                 screen.ProChanged();

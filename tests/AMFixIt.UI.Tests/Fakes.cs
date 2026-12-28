@@ -67,6 +67,14 @@ internal sealed class FakeDialogs : IDialogService
     public int LicenceShown { get; private set; }
 
     public void ShowLicence() => LicenceShown++;
+
+    public int HistoryShown { get; private set; }
+
+    public void ShowHistory(HistoryViewModel history)
+    {
+        history.Load();
+        HistoryShown++;
+    }
 }
 
 /// <summary>Sound settings in memory. Fixes change the state the way Windows would.</summary>

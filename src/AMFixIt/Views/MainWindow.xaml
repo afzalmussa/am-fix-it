@@ -26,6 +26,16 @@
         <!-- Header: logo, name, what the app is for and the licence. -->
         <Border Grid.Row="0" Background="{StaticResource DarkBrush}" Padding="24,14">
             <DockPanel>
+                <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal" Margin="16,0,0,0"
+                           Visibility="{Binding HasLicence, Converter={StaticResource BoolToVisibility}}">
+                    <Border BorderBrush="{StaticResource MintBrush}" BorderThickness="1" CornerRadius="16"
+                            Padding="14,5" Margin="0,4,12,4" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding LicenceStatusText}" Foreground="{StaticResource MintBrush}" FontWeight="SemiBold" FontSize="15" />
+                    </Border>
+                    <Button Content="Get Pro" Style="{StaticResource PrimaryButton}" Command="{Binding GetProCommand}" Margin="0,4,10,4"
+                            Visibility="{Binding CanGetPro, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="Enter licence key" Style="{StaticResource HeaderButton}" Command="{Binding EnterLicenceKeyCommand}" Margin="0,4,0,4" />
+                </WrapPanel>
                 <DockPanel VerticalAlignment="Center">
                     <Image DockPanel.Dock="Left" Source="pack://application:,,,/AMFixIt;component/Assets/am-icon-on-dark.png"
                            Width="52" Height="52" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality"

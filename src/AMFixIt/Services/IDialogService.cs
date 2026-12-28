@@ -11,4 +11,7 @@ public interface IDialogService
     /// <summary>Asks where to save a file. Starts in Documents.</summary>
     /// <returns>The chosen path, or null if the person cancelled.</returns>
     string? AskWhereToSave(string title, string suggestedName);
+
+    /// <summary>Opens the licence window, where a key is entered or Pro is bought.</summary>
+    void ShowLicence();
 }

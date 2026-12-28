@@ -96,3 +96,17 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **Testing without a camera.** The build machine has none, so it reads the real switches, turns "Let desktop apps access your camera" off and on, switches Camera access for the PC off and back on through the part with permission, and checks an app Windows doesn't list is refused.
 
+## Phase 5: Pro licence
+
+**Copied from AM Update.** The licence manager, Polar service, encrypted store and licence window are AM Update's, renamed. A key only counts if Polar finds it in AM Software's organisation and it came from AM Fix It Pro's licence key benefit, so another AM app's key can't switch it on. 3 activations per key, set in Polar. It keeps working for 30 days without the internet, which matters more here than anywhere, since no internet is one of the four problems.
+
+**Where the line is.** `ProFixes.IsPro` lists the Pro fixes: everything that needs Windows' permission, except un-pausing a printer, which the plan put with the free fixes. Forgetting saved website addresses needs no permission, but the plan lists clearing DNS with the deeper fixes, so it's Pro too. A test fails if a fix that needs permission is added without deciding.
+
+**The free version still helps.** A Pro fix's button says "Fix it with Pro" and opens the licence window, and the line shows how to do the same by hand. Nothing is hidden: every check runs in both.
+
+**Switching Pro on changes the buttons straight away,** without checking again, because a check can take half a minute on the internet screen.
+
+**Checkout link live.** The plan kept it out until a Pro fix works. The Pro fixes are the ones built in phases 1 to 4, and they work, so the link is in `appsettings.json` from this phase.
+
+**Test mode** treats every fix as available, so the whole app can be tried without a key, as it changes nothing.
+

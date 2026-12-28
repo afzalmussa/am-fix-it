@@ -77,3 +77,15 @@ Camera not working now opens too, so all four problems work. A laptop with a bui
 8. **Camera cover or key.** If your laptop has a sliding cover or a camera key, close it and open the Camera app. Note whether AM Fix It's first line still says fine: Windows can't see a closed cover, so the tip under it is what helps here.
 9. **No camera.** On a desktop with no webcam, it says it can't find one and what to try. Plug a USB webcam in and **Check again**.
 10. **Save details for support.** Save the file and open it in Notepad: programs using the camera are listed by name only, with no folders or user names.
+
+## Version 0.5 (phase 5): Pro licence
+
+The header now shows Free version, **Get Pro** and **Enter licence key**. You need a real AM Fix It Pro key for steps 3 to 6: buy one through **Get Pro** with a 100% discount code, or create one in Polar.
+
+1. **Free version.** Stop the Windows Audio service as in 0.1 step 11 and choose **No sound**. The service line's button says **Fix it with Pro**, with no permission note, and under it are the steps to restart Windows Audio yourself. Click it: the licence window opens, and nothing else happens.
+2. **Free fixes still work.** Mute the volume. **Turn it up** works without Pro. Do the same with Print to PDF chosen (0.2 step 2) and Wi-Fi switched off (0.3 step 2).
+3. **Get Pro.** Opens the AM Fix It Pro checkout page in the browser, at £39.99.
+4. **Enter licence key.** Paste the key and click Activate. It says Pro is on, the header says Pro, **Get Pro** goes, and the service line's button changes to **Restart it** without checking again. Restart it and it says "Fixed".
+5. **Activations.** The licence window says it's used on 1 of 3 PCs. **Remove this PC** puts it back to Free and frees the space.
+6. **Wrong key.** An AM Update or AM New PC Pro key says it's for a different product. A made-up key says it wasn't recognised.
+7. **Test mode.** `AMFixIt.exe --dry-run` lets every fix be tried without Pro, and changes nothing.

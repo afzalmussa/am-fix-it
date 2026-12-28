@@ -12,5 +12,8 @@ public static class AppPaths
     /// <summary>The last fix, and what was there before it, so it can be undone.</summary>
     public static string LastFix => Path.Combine(DataRoot, "last-fix.json");
 
+    /// <summary>The Pro licence, encrypted so only this Windows account can read it.</summary>
+    public static string Licence => Path.Combine(DataRoot, "licence.dat");
+
     public static string Logs => Path.Combine(DataRoot, "logs");
 }

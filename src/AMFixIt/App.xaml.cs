@@ -4,6 +4,7 @@ using System.Windows.Threading;
 using AMFixIt.Core.Camera;
 using AMFixIt.Core.Configuration;
 using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Licensing;
 using AMFixIt.Core.Internet;
 using AMFixIt.Core.Logging;
 using AMFixIt.Core.Printing;
@@ -14,6 +15,7 @@ using AMFixIt.Views;
 using AMFixIt.Windows.Camera;
 using AMFixIt.Windows.Fixing;
 using AMFixIt.Windows.Internet;
+using AMFixIt.Windows.Licensing;
 using AMFixIt.Windows.Platform;
 using AMFixIt.Windows.Printing;
 using AMFixIt.Windows.Sound;
@@ -75,20 +77,33 @@ public partial class App : Application
         // Checking only reads. Nothing changes until the person clicks Fix and then says yes.
         var dialogs = new DialogService();
         var shell = new WindowsShell(log);
+
+        // Checking a licence sends only the key, AM Software's Polar organisation id and a random label for this PC.
+        // Nothing about the PC or what's wrong with it.
+        var settings = AppSettings.LoadEmbedded();
+        var polar = settings.Polar ?? new PolarSettings();
+        var licence = new LicenceManager(
+            new PolarLicenceService(PolarLicenceService.CreateHttpClient(polar), polar),
+            new DpapiLicenceStore(AppPaths.Licence),
+            log,
+            DeveloperMode.IsOn());
+        log.Info($"Licence: {licence.Current.State}.");
+        dialogs.Licence = new LicenceViewModel(licence, dialogs, shell, settings);
+        IProGate pro = options.DryRun ? new AlwaysPro() : new LicenceGate(licence);
         var sound = new WindowsSoundSystem(log);
         var permission = new PermissionHelper(Environment.ProcessPath ?? "AMFixIt.exe", log);
         var lastFix = new LastFix(AppPaths.LastFix, log);
         var soundScreen = new ProblemViewModel(
             new SoundProblem(sound, new SoundFixes(sound, permission, log, dryRun: options.DryRun), log),
             SoundActions.Make(new WindowsTestSound(), dialogs, shell, log),
-            lastFix, dialogs, log);
+            lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
         var printers = new WindowsPrinterSystem(log);
         var printerProblem = new PrinterProblem(printers, new PrinterFixes(printers, permission, log, dryRun: options.DryRun), log);
-        var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log);
+        var printerScreen = new ProblemViewModel(printerProblem, PrinterActions.Make(printerProblem, printers, shell, log), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
         var net = new WindowsNetSystem(log);
-        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log);
+        var netScreen = new ProblemViewModel(new NetProblem(net, new NetFixes(net, permission, log, dryRun: options.DryRun), log), NetActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
         var camera = new WindowsCameraSystem(log);
-        var cameraScreen = new ProblemViewModel(new CameraProblem(camera, new CameraFixes(camera, permission, log, dryRun: options.DryRun), log), CameraActions.Make(shell), lastFix, dialogs, log);
+        var cameraScreen = new ProblemViewModel(new CameraProblem(camera, new CameraFixes(camera, permission, log, dryRun: options.DryRun), log), CameraActions.Make(shell), lastFix, dialogs, log, pro: pro, getPro: dialogs.ShowLicence);
         var screens = new[] { soundScreen, printerScreen, netScreen, cameraScreen };
 
         var window = new MainWindow
@@ -99,7 +114,7 @@ public partial class App : Application
                 new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, printerScreen),
                 new(FixText.Problems.Internet, FixText.Problems.InternetDescription, netScreen),
                 new(FixText.Problems.Camera, FixText.Problems.CameraDescription, cameraScreen),
-            ]),
+            ], licence, dialogs, settings),
         };
         MainWindow = window;
         window.Closing += (_, args) =>
@@ -110,6 +125,8 @@ public partial class App : Application
                 args.Cancel = true;
             }
         };
+        ((MainViewModel)window.DataContext).FollowLicence();
+        window.ContentRendered += async (_, _) => await ((MainViewModel)window.DataContext).CheckLicenceInBackground();
         window.Show();
     }
 

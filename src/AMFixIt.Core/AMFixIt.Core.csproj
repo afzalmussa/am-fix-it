@@ -12,4 +12,9 @@
     <InternalsVisibleTo Include="AMFixIt.UI.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The Polar ids, built into the app so they're always there. -->
+    <EmbeddedResource Include="Configuration\appsettings.json" LogicalName="AMFixIt.Core.appsettings.json" />
+  </ItemGroup>
+
 </Project>

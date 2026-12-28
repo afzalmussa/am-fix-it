@@ -5,8 +5,11 @@ using CommunityToolkit.Mvvm.Input;
 namespace AMFixIt.ViewModels;
 
 /// <summary>One line of what a check found.</summary>
-public sealed partial class FindingViewModel(Finding finding, Func<FindingViewModel, Task> fix) : ObservableObject
+/// <param name="needsPro">The fix is a Pro one and Pro isn't on, so the button offers Pro and the steps say how to do it by hand.</param>
+public sealed partial class FindingViewModel(Finding finding, Func<FindingViewModel, Task> fix, bool needsPro = false) : ObservableObject
 {
+    public bool NeedsPro { get; } = needsPro && finding.Fix is not null;
+
     public Finding Finding { get; } = finding;
 
     public string Title => Finding.Title;
@@ -19,15 +22,15 @@ public sealed partial class FindingViewModel(Finding finding, Func<FindingViewMo
 
     public bool HasFix => Finding.Fix is not null;
 
-    public string ButtonText => Finding.Fix?.ButtonText ?? "";
+    public string ButtonText => NeedsPro ? ProFixes.ButtonText : Finding.Fix?.ButtonText ?? "";
 
     public string FixName => $"{Finding.Fix?.ButtonText}: {Finding.Title}";
 
-    public bool NeedsPermission => Finding.Fix?.NeedsPermission == true;
+    public bool NeedsPermission => Finding.Fix?.NeedsPermission == true && !NeedsPro;
 
-    public string HandOff => Finding.HandOff ?? "";
+    public string HandOff => string.Join(" ", new[] { Finding.HandOff, NeedsPro ? ProFixes.Steps(Finding.Fix!.Kind) : null }.Where(t => !string.IsNullOrEmpty(t)));
 
-    public bool HasHandOff => Finding.HandOff is not null;
+    public bool HasHandOff => HandOff.Length > 0;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(FixCommand))]

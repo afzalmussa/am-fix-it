@@ -25,7 +25,7 @@ public class WindowSmokeTests
         {
             var content = Show(new MainWindow { DataContext = Screens.Home(Screens.Sound(FakeSoundSystem.Muted()).Screen) }, width, height);
 
-            var texts = FindAll<TextBlock>(content).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+            var texts = FindAll<TextBlock>(content).Where(t => t.ActualHeight > 0).Select(t => t.Text).ToList();
             Assert.Contains("What's wrong?", texts);
             Assert.Contains(FixText.Problems.Sound, texts);
             Assert.Contains(FixText.Problems.Printer, texts);
@@ -49,12 +49,12 @@ public class WindowSmokeTests
             await main.Problems[0].Open.ExecuteAsync(null);
             var content = Show(window, width, height);
 
-            var texts = FindAll<TextBlock>(content).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+            var texts = FindAll<TextBlock>(content).Where(t => t.ActualHeight > 0).Select(t => t.Text).ToList();
             Assert.Contains("Sound to Speakers is muted.", texts);
             Assert.Contains("Needs fixing", texts);
             Assert.Contains("Looks fine", texts);
-            Assert.Contains(FindAll<Button>(content), b => b.Content is "Turn it up" && b.IsVisible);
-            Assert.All(FindAll<Border>(content).Where(b => b.IsVisible), b => Assert.True(b.ActualWidth <= width));
+            Assert.Contains(FindAll<Button>(content), b => b.Content is "Turn it up" && b.ActualHeight > 0);
+            Assert.All(FindAll<Border>(content).Where(b => b.ActualHeight > 0), b => Assert.True(b.ActualWidth <= width));
             SavePicture(content, $"sound-{width}", width, height);
         });
     }
@@ -71,10 +71,10 @@ public class WindowSmokeTests
             await main.Problems[0].Open.ExecuteAsync(null);
             var content = Show(window, 1040, 780);
 
-            var texts = FindAll<TextBlock>(content).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+            var texts = FindAll<TextBlock>(content).Where(t => t.ActualHeight > 0).Select(t => t.Text).ToList();
             Assert.Contains("Windows will ask for permission", texts);
             Assert.Contains("Sound was moved from TV to Speakers.", texts);
-            Assert.Contains(FindAll<Button>(content), b => b.Content is "Undo" && b.IsVisible);
+            Assert.Contains(FindAll<Button>(content), b => b.Content is "Undo" && b.ActualHeight > 0);
             SavePicture(content, "sound-permission", 1040, 780);
         });
     }

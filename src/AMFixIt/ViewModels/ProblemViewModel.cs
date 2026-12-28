@@ -1,0 +1,276 @@
+using System.Collections.ObjectModel;
+using System.IO;
+using AMFixIt.Core.Configuration;
+using AMFixIt.Core.Fixing;
+using AMFixIt.Core.Logging;
+using AMFixIt.Core.Support;
+using AMFixIt.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace AMFixIt.ViewModels;
+
+/// <summary>One of the extra buttons on a problem's screen, such as "Play a test sound".</summary>
+public sealed partial class ActionViewModel(ProblemAction action, ProblemViewModel screen) : ObservableObject
+{
+    public string Text => action.Text;
+
+    public bool IsLink => action.IsLink;
+
+    public bool IsButton => !action.IsLink;
+
+    public IAsyncRelayCommand Run { get; } = new AsyncRelayCommand(() => screen.RunActionAsync(action), () => screen.IsIdle);
+}
+
+/// <summary>
+/// The screen for one problem: what each check found, a Fix button for each cause, extra buttons such as a test sound,
+/// and Undo. The same for every problem.
+/// </summary>
+public sealed partial class ProblemViewModel : ObservableObject
+{
+    private readonly IProblem _problem;
+    private readonly LastFix _lastFix;
+    private readonly IDialogService _dialogs;
+    private readonly IAppLog _log;
+    private readonly TimeProvider _clock;
+
+    public ProblemViewModel(IProblem problem, IReadOnlyList<ProblemAction> actions, LastFix lastFix, IDialogService dialogs, IAppLog log, TimeProvider? clock = null)
+    {
+        _problem = problem;
+        _lastFix = lastFix;
+        _dialogs = dialogs;
+        _log = log;
+        _clock = clock ?? TimeProvider.System;
+        Actions = actions.Select(a => new ActionViewModel(a, this)).ToList();
+        _summaryText = problem.CheckingText;
+    }
+
+    public string Heading => _problem.Heading;
+
+    public string Name => _problem.Name;
+
+    public IReadOnlyList<ActionViewModel> Actions { get; }
+
+    public ObservableCollection<FindingViewModel> Findings { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
+    [NotifyCanExecuteChangedFor(nameof(CheckAgainCommand), nameof(UndoCommand), nameof(SaveDetailsCommand))]
+    private bool _isBusy;
+
+    public bool IsIdle => !IsBusy;
+
+    partial void OnIsBusyChanged(bool value)
+    {
+        foreach (var row in Findings)
+        {
+            row.CanFix = !value;
+        }
+
+        foreach (var action in Actions)
+        {
+            action.Run.NotifyCanExecuteChanged();
+        }
+    }
+
+    [ObservableProperty]
+    private string _summaryText;
+
+    /// <summary>How the last fix, undo or save went.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNews))]
+    private string _newsText = "";
+
+    public bool HasNews => NewsText.Length > 0;
+
+    /// <summary>What an extra button found, such as whether the test sound was heard.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasAfter))]
+    private string _afterText = "";
+
+    public bool HasAfter => AfterText.Length > 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanUndo), nameof(UndoText))]
+    [NotifyCanExecuteChangedFor(nameof(UndoCommand))]
+    private UndoStep? _pendingUndo;
+
+    public bool CanUndo => PendingUndo is not null;
+
+    public string UndoText => PendingUndo?.Description ?? "";
+
+    public async Task LoadAsync()
+    {
+        PendingUndo = _lastFix.Read() is { } step && _problem.Owns(step) ? step : null;
+        NewsText = "";
+        AfterText = "";
+        await CheckAsync();
+    }
+
+    [RelayCommand(CanExecute = nameof(IsIdle))]
+    private async Task CheckAgain()
+    {
+        NewsText = "";
+        AfterText = "";
+        await CheckAsync();
+    }
+
+    private async Task<IReadOnlyList<Finding>?> CheckAsync()
+    {
+        IsBusy = true;
+        SummaryText = _problem.CheckingText;
+        try
+        {
+            var found = await _problem.CheckAsync();
+            Findings.Clear();
+            foreach (var finding in found)
+            {
+                Findings.Add(new FindingViewModel(finding, FixAsync));
+            }
+
+            SummaryText = _problem.Summary(found);
+            return found;
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"The {_problem.Name} check didn't finish.", ex);
+            Findings.Clear();
+            SummaryText = _problem.CouldntReadText;
+            return null;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private async Task FixAsync(FindingViewModel row)
+    {
+        if (row.Finding.Fix is not { } fix || IsBusy)
+        {
+            return;
+        }
+
+        if (!_dialogs.Confirm(FixText.FixHeading, fix.WhatChanges, fix.ButtonText, FixText.NotNow))
+        {
+            _log.Info($"The person chose not to {fix.Kind}.");
+            return;
+        }
+
+        IsBusy = true;
+        NewsText = "";
+        FixResult result;
+        try
+        {
+            result = await _problem.ApplyAsync(fix);
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"{fix.Kind} didn't finish.", ex);
+            result = FixResult.Failed;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        if (result.Undo is { } step)
+        {
+            _lastFix.Save(step);
+            PendingUndo = step;
+        }
+
+        if (result.Outcome != FixOutcome.Done)
+        {
+            NewsText = result.Outcome switch
+            {
+                FixOutcome.PermissionRefused => FixText.Refused,
+                FixOutcome.LostTouch => FixText.LostTouch,
+                FixOutcome.DryRun => FixText.DryRun,
+                _ => FixText.Failed,
+            };
+            return;
+        }
+
+        // Only checking again can say whether it worked.
+        var after = await CheckAsync();
+        var same = after?.FirstOrDefault(f => f.Id == row.Finding.Id);
+        NewsText = same is { NeedsAttention: true } ? FixText.NotFixed(row.Title) + (same.HandOff is { } next ? " " + next : "") : FixText.Fixed(row.Title);
+        _log.Info($"After {fix.Kind}: {same?.State.ToString() ?? "gone"}.");
+    }
+
+    [RelayCommand(CanExecute = nameof(CanUndoNow))]
+    private async Task Undo()
+    {
+        if (PendingUndo is not { } step)
+        {
+            return;
+        }
+
+        IsBusy = true;
+        bool done;
+        try
+        {
+            done = await _problem.UndoAsync(step);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        _lastFix.Clear();
+        PendingUndo = null;
+        await CheckAsync();
+        NewsText = done ? FixText.Undone : FixText.UndoFailed;
+    }
+
+    private bool CanUndoNow() => CanUndo && !IsBusy;
+
+    internal async Task RunActionAsync(ProblemAction action)
+    {
+        IsBusy = true;
+        string? after;
+        try
+        {
+            after = await action.Run();
+        }
+        catch (Exception ex)
+        {
+            _log.Warning($"\"{action.Text}\" didn't finish.", ex);
+            after = FixText.ActionFailed;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        if (after is not null)
+        {
+            AfterText = after;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsIdle))]
+    private void SaveDetails()
+    {
+        var now = _clock.GetLocalNow();
+        var windows = $"{(OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? "Windows 11" : "Windows 10")} ({Environment.OSVersion.Version})";
+        if (_problem.SupportDetails(AppInfo.Version, windows, now) is not { } details ||
+            _dialogs.AskWhereToSave(FixText.SaveDetailsHeading, SupportFile.FileName(_problem.Name, now)) is not { } path)
+        {
+            return;
+        }
+
+        try
+        {
+            File.WriteAllText(path, details);
+            _log.Info($"Saved the {_problem.Name} details for support.");
+            NewsText = FixText.Saved(Path.GetFileName(path));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _log.Warning("Couldn't save the details for support.", ex);
+            NewsText = FixText.SaveFailed;
+        }
+    }
+}

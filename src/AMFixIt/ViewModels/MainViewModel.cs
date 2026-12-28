@@ -8,8 +8,8 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AMFixIt.ViewModels;
 
-/// <summary>One of the problems on the first screen.</summary>
-public sealed class ProblemViewModel(string title, string description, IAsyncRelayCommand? open)
+/// <summary>One of the tiles on the first screen.</summary>
+public sealed class ProblemTileViewModel(string title, string description, IAsyncRelayCommand? open)
 {
     public string Title { get; } = title;
 
@@ -23,6 +23,9 @@ public sealed class ProblemViewModel(string title, string description, IAsyncRel
     public IAsyncRelayCommand Open { get; } = open ?? new AsyncRelayCommand(() => Task.CompletedTask, () => false);
 }
 
+/// <summary>A problem's place on the first screen. Null screen means it isn't built yet.</summary>
+public sealed record ProblemChoice(string Title, string Description, ProblemViewModel? Screen);
+
 public sealed partial class MainViewModel : ObservableObject
 {
     public const string WebsiteAddress = "https://www.amsoftware.uk";
@@ -30,19 +33,14 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IAppLog _log;
     private readonly IShell _shell;
 
-    public MainViewModel(IAppLog log, IShell shell, AppOptions options, SoundViewModel sound)
+    public MainViewModel(IAppLog log, IShell shell, AppOptions options, IReadOnlyList<ProblemChoice> problems)
     {
         _log = log;
         _shell = shell;
         IsDryRun = options.DryRun;
-        Sound = sound;
-        Problems =
-        [
-            new(FixText.Problems.Sound, FixText.Problems.SoundDescription, new AsyncRelayCommand(OpenSoundAsync)),
-            new(FixText.Problems.Printer, FixText.Problems.PrinterDescription, null),
-            new(FixText.Problems.Internet, FixText.Problems.InternetDescription, null),
-            new(FixText.Problems.Camera, FixText.Problems.CameraDescription, null),
-        ];
+        Problems = problems
+            .Select(p => new ProblemTileViewModel(p.Title, p.Description, p.Screen is { } screen ? new AsyncRelayCommand(() => OpenAsync(screen)) : null))
+            .ToList();
     }
 
     public string ProductName => AppInfo.ProductName;
@@ -53,28 +51,26 @@ public sealed partial class MainViewModel : ObservableObject
 
     public bool IsDryRun { get; }
 
-    public IReadOnlyList<ProblemViewModel> Problems { get; }
-
-    public SoundViewModel Sound { get; }
+    public IReadOnlyList<ProblemTileViewModel> Problems { get; }
 
     /// <summary>The problem's screen, or null for the list of problems.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPicking))]
-    private object? _page;
+    private ProblemViewModel? _page;
 
     public bool IsPicking => Page is null;
 
-    private async Task OpenSoundAsync()
+    private async Task OpenAsync(ProblemViewModel screen)
     {
-        _log.Info("The person chose: no sound.");
-        Page = Sound;
-        await Sound.LoadAsync();
+        _log.Info($"The person chose: {screen.Name}.");
+        Page = screen;
+        await screen.LoadAsync();
     }
 
     [RelayCommand]
     private void Back()
     {
-        if (Page is SoundViewModel { IsBusy: true })
+        if (Page is { IsBusy: true })
         {
             return;
         }

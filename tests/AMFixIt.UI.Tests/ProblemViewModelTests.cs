@@ -3,7 +3,8 @@ using AMFixIt.Core.Sound;
 
 namespace AMFixIt.UI.Tests;
 
-public class SoundViewModelTests
+/// <summary>The problem screen, tried with the sound problem.</summary>
+public class ProblemViewModelTests
 {
     [Fact]
     public async Task Opening_the_screen_checks_straight_away()
@@ -68,7 +69,7 @@ public class SoundViewModelTests
 
         await screen.UndoCommand.ExecuteAsync(null);
 
-        Assert.Equal(SoundText.Undone, screen.NewsText);
+        Assert.Equal(FixText.Undone, screen.NewsText);
         Assert.True(sound.State.Default?.Muted);
         Assert.False(screen.CanUndo);
         Assert.Null(last.Read());
@@ -124,9 +125,9 @@ public class SoundViewModelTests
         dialogs.Answer = heard;
         await screen.LoadAsync();
 
-        await screen.PlayTestSoundCommand.ExecuteAsync(null);
+        await screen.Actions[0].Run.ExecuteAsync(null);
 
-        Assert.Equal(expected, screen.HeardText);
+        Assert.Equal(expected, screen.AfterText);
     }
 
     [Fact]

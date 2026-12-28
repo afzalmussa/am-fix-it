@@ -1,0 +1,19 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Windows' print service has stopped, so no printers are listed.",
+  "printer": {
+    "printers": [],
+    "service": "Stopped"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Problem",
+      "fix": "RestartPrintService"
+    }
+  ]
+}

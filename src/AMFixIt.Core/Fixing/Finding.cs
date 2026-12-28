@@ -47,6 +47,21 @@ public enum FixKind
 
     /// <summary>Restart Windows' two sound services. Needs permission.</summary>
     RestartSoundService,
+
+    /// <summary>Make a printer the one documents go to. Can be undone.</summary>
+    ChoosePrinter,
+
+    /// <summary>Carry on printing on a printer that was paused. Needs permission.</summary>
+    ResumePrinter,
+
+    /// <summary>Turn off "Use printer offline". Needs permission.</summary>
+    UsePrinterOnline,
+
+    /// <summary>Delete every document waiting to print and restart the print service. Needs permission.</summary>
+    ClearPrintQueue,
+
+    /// <summary>Restart Windows' print service. Needs permission.</summary>
+    RestartPrintService,
 }
 
 /// <summary>A fix the app can make, and exactly what it will change.</summary>

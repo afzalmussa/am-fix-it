@@ -9,15 +9,7 @@ public static class SoundText
 
     public const string CouldntRead = "Windows didn't answer when asked about sound, so nothing could be checked. Close any program that's playing sound and click Check again.";
 
-    public static string Summary(int toFix, int toLook, int cantTell) => (toFix, toLook, cantTell) switch
-    {
-        (0, 0, 0) => "Nothing wrong found in the things we checked. Play a test sound to make sure you can hear it.",
-        (0, 0, _) => "Nothing wrong found, but some things couldn't be checked. Play a test sound to see whether you can hear it.",
-        (0, _, _) => Things(toLook) + " worth a look. Each one says what it means.",
-        _ => Things(toFix) + " to fix. Click Fix next to each one, starting at the top.",
-    };
-
-    private static string Things(int count) => count == 1 ? "1 thing" : $"{count} things";
+    public const string TryIt = "Play a test sound to make sure you can hear it.";
 
     // Windows' sound service.
     public const string ServiceTitle = "Windows' sound service";
@@ -162,11 +154,5 @@ public static class SoundText
     public static string SwitchedOn(string name) => $"{name} was switched on.";
 
     public static string Moved(string to, string from) => $"Sound was moved from {from} to {to}.";
-
-    public const string Undo = "Undo";
-
-    public const string UndoFailed = "Windows didn't put it back. If it was a program's sound, the program may have closed.";
-
-    public const string Undone = "Put back as it was.";
 }
 

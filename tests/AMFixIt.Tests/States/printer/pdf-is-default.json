@@ -1,0 +1,50 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Print to PDF chosen by mistake, so printing makes a file.",
+  "printer": {
+    "printers": [
+      {
+        "name": "Microsoft Print to PDF",
+        "port": "PORTPROMPT:",
+        "isDefault": true,
+        "driver": "Microsoft Print To PDF"
+      },
+      {
+        "name": "Microsoft XPS Document Writer",
+        "port": "PORTPROMPT:",
+        "isDefault": false,
+        "driver": "Microsoft XPS Document Writer v4"
+      },
+      {
+        "name": "HP DeskJet 2720e series",
+        "port": "USB001",
+        "isDefault": false,
+        "driver": "HP DeskJet 2700 series PCL-3"
+      }
+    ],
+    "service": "Running"
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.default",
+      "state": "WorthALook",
+      "fix": "ChoosePrinter"
+    },
+    {
+      "id": "printer.ready",
+      "state": "Fine"
+    }
+  ]
+}

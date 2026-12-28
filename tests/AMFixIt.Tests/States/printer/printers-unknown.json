@@ -1,0 +1,23 @@
+{
+  "app": "AM Fix It",
+  "version": "0.2.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T12:00:00+00:00",
+  "problem": "printer",
+  "note": "Windows didn't answer when asked for printers.",
+  "printer": {
+    "printers": [],
+    "service": "Running",
+    "printersUnknown": true
+  },
+  "found": [
+    {
+      "id": "printer.service",
+      "state": "Fine"
+    },
+    {
+      "id": "printer.list",
+      "state": "CantTell"
+    }
+  ]
+}

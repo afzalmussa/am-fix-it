@@ -66,6 +66,14 @@ public class NetCheckerTests
     }
 
     [Fact]
+    public void A_connection_with_a_router_is_checked_before_one_without()
+    {
+        var state = new NetState([Cable with { Connected = true, Address = AddressKind.MadeUpByWindows }, Wifi with { Connected = true, Address = AddressKind.FromRouter, HasRouter = true }]);
+
+        Assert.Equal(Wifi.Id, state.InUse?.Id);
+    }
+
+    [Fact]
     public void It_stops_at_the_first_broken_link()
     {
         var found = NetChecker.Check(Joined() with { RouterAnswers = false, NamesWork = false, ProxyOn = true });
@@ -119,6 +127,9 @@ public class NetCheckerTests
     [InlineData("Killer(R) Wireless-AC 1550", null, AdapterKind.WiFi)]
     [InlineData("Intel(R) Ethernet Connection I219-V", null, AdapterKind.Cable)]
     [InlineData("Some phone", NetworkInterfaceType.Ppp, AdapterKind.Other)]
+    [InlineData("Microsoft Hyper-V Network Adapter", NetworkInterfaceType.Ethernet, AdapterKind.Cable)]
+    [InlineData("Hyper-V Virtual Ethernet Adapter", NetworkInterfaceType.Ethernet, AdapterKind.Other)]
+    [InlineData("Mellanox ConnectX-5 Ex Virtual Adapter", NetworkInterfaceType.Ethernet, AdapterKind.Other)]
     public void Adapters_are_told_apart(string name, NetworkInterfaceType? type, AdapterKind expected)
     {
         Assert.Equal(expected, NetKinds.KindOf(name, type));

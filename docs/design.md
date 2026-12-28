@@ -142,3 +142,9 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **The Wi-Fi watch overnight.** The plan says the watch logs drop-outs overnight. It does, as long as the PC stays on with the watch window open; it doesn't run once the window closes, so nothing runs in the background without the person knowing. If testers want it to run without the window, that's a 1.x change.
 
+## Phase 8: release 1.0
+
+**The real-PC checks come first** in docs/releasing.md, because the build machine has no sound, camera, Wi-Fi or Bluetooth, and none of those had been tried on a real PC when 1.0.0 was prepared.
+
+**Nothing new in the app.** The release workflow was there from phase 1. This phase adds the release notes, the releasing steps and the SmartScreen note in the README.
+

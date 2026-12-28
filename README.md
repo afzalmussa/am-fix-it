@@ -4,11 +4,11 @@
 
 # AM Fix It
 
-AM Fix It finds out why something on a Windows PC isn't working and fixes what Windows itself can fix: no sound, a printer that won't print, no Wi-Fi or internet, and a camera that doesn't work. It's made by [AM Software](https://www.amsoftware.uk), a small computer repair business.
+AM Fix It finds out why something on a Windows PC isn't working and fixes what Windows itself can fix: no sound, a printer that won't print, no Wi-Fi or internet, and a camera that doesn't work. With Pro it also does the microphone and Bluetooth. It's made by [AM Software](https://www.amsoftware.uk), a small computer repair business.
 
 **[Download AMFixIt.exe](https://github.com/afzalmussa/am-fix-it/releases/latest/download/AMFixIt.exe)**, the latest version. There's nothing to install.
 
-Version 0.4 does all four: sound, printers, Wi-Fi and internet, and the camera.
+It runs on Windows 10 and 11, and works with no internet, as no internet is one of the problems it fixes.
 
 ## How it works
 
@@ -123,13 +123,13 @@ It never changes rules set by an organisation, uninstalls devices or deletes dri
 
 AM Fix It opens as you, not as administrator. It only asks Windows for permission for the fixes listed above, and the part that has permission only accepts those fixes. Everything it does is written to a log, which **View log** opens. Checking a Pro licence sends only the key, AM Software's account number and a random name for the PC to Polar, AM Software's payment provider.
 
-## Test version
+## "Windows protected your PC"
 
-Version 0.9 is a trial for a few people before 1.0. If you're one of them, [docs/trial.md](docs/trial.md) says what to do when it gets something wrong.
+AM Fix It isn't code-signed yet, so the first time it's opened Windows SmartScreen may say "Windows protected your PC". Click **More info**, check the app is AMFixIt.exe, and click **Run anyway**. To check the download is the real one, run `Get-FileHash AMFixIt.exe` in PowerShell and compare it with the `AMFixIt.exe.sha256` file on the [release page](https://github.com/afzalmussa/am-fix-it/releases/latest).
 
 ## Building it
 
-You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. The Pro licence settings are in `src/AMFixIt.Core/Configuration/appsettings.json`, which holds no secret, and a Debug build run with `AMFIXIT_DEV_PRO=1` shows Pro without a key. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, and [docs/design.md](docs/design.md) explains the decisions.
+You need the .NET 10 SDK. `dotnet test AMFixIt.sln` builds and tests everything on Windows. On Linux and macOS, `dotnet test tests/AMFixIt.Tests` tests the checks. The Pro licence settings are in `src/AMFixIt.Core/Configuration/appsettings.json`, which holds no secret, and a Debug build run with `AMFIXIT_DEV_PRO=1` shows Pro without a key. [TESTING.md](TESTING.md) lists the checks to do by hand on a real PC, [docs/design.md](docs/design.md) explains the decisions, [docs/releasing.md](docs/releasing.md) says how to publish a version, and [docs/trial.md](docs/trial.md) covers sending out a test version.
 
 ## Licence
 

@@ -133,3 +133,7 @@ Nothing new to break on purpose. Before sending it out, follow [docs/trial.md](d
 4. **Every screen opens** in the free version and with a tester's Pro key.
 5. **A support file from each screen** opens in Notepad and has no names, network names or addresses in it.
 
+## Version 1.0 (phase 8): release
+
+Do the real-PC checks at the top of [docs/releasing.md](docs/releasing.md) first, then follow the rest of it. After publishing, the README's download link gets 1.0.0, its checksum matches, and the window says Version 1.0.0.
+

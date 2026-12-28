@@ -1,0 +1,35 @@
+{
+  "app": "AM Fix It",
+  "version": "0.4.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T14:00:00+00:00",
+  "problem": "camera",
+  "note": "The webcam was disabled in Device Manager.",
+  "camera": {
+    "devices": [
+      {
+        "instanceId": "USB\\VID_0BDA&PID_565A&MI_00\\6&2F1C3B7&0&0000",
+        "name": "Integrated Webcam",
+        "problemCode": 22
+      },
+      {
+        "instanceId": "USB\\VID_0BDA&PID_565A&MI_02\\6&2F1C3B7&0&0002",
+        "name": "Integrated IR Camera",
+        "problemCode": 0
+      }
+    ],
+    "blockedByRule": false,
+    "forPc": "Allowed",
+    "forApps": "Allowed",
+    "forDesktopApps": "Allowed",
+    "deniedApps": [],
+    "inUseBy": []
+  },
+  "found": [
+    {
+      "id": "camera.devices",
+      "state": "Problem",
+      "fix": "SwitchOnDevice"
+    }
+  ]
+}

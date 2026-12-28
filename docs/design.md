@@ -80,3 +80,19 @@ The agreed brief and phased plan is kept outside the repository. This file recor
 
 **Testing without Wi-Fi.** The build machines are on a cable, so the build reads the real connection and expects the internet to work, forgets saved addresses for real, and on Windows 11 checks the part with permission refuses a connection that isn't there. Asking for a new address isn't tried there, as it could cut the build machine off. Recorded states cover every link.
 
+## Phase 4: camera
+
+**The device, then the privacy switches, outermost first.** A rule set by an organisation overrides everything under it, and so does Camera access for the PC, so nothing under either is shown while it's off. With "Let apps access your camera" off, Settings greys out the switches under it, programs included, so they're left out too.
+
+**Cameras come from Device Manager** (`Win32_PnPEntity`, classes Camera and Image). The Image class also holds scanners, so only names with camera or video in them count. Windows Hello's face camera is listed but can't be used for video, so it never counts as the camera. Code 22 is switched off and has a fix. Any other code points to the driver and AM Update.
+
+**The privacy switches are the registry values Settings itself writes** under `CapabilityAccessManager\ConsentStore\webcam`, for the PC and for the person. Missing means Windows was never told, which means allowed. Programs using the camera now are the ones whose last stop time is 0. They're kept by the program's name only, because the full path holds the person's user name.
+
+**Which fixes need permission.** The person's own switches need nothing and can be undone. Camera access for the PC and switching a camera on in Device Manager need administrator rights. Rules set by an organisation or a security program are never changed: AM Fix It says who to ask.
+
+**Allowing one app only works on an app Windows already lists,** and an id can't contain a backslash, so it can't reach any other key.
+
+**What Windows can't see.** A sliding cover and a camera key don't show anywhere in Windows, so the camera line always carries a short tip about them, even when it looks fine.
+
+**Testing without a camera.** The build machine has none, so it reads the real switches, turns "Let desktop apps access your camera" off and on, switches Camera access for the PC off and back on through the part with permission, and checks an app Windows doesn't list is refused.
+

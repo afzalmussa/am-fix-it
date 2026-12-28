@@ -10,7 +10,7 @@ public interface IShell
     /// <summary>Only https addresses are opened.</summary>
     void OpenWebsite(string address);
 
-    /// <summary>Opens a page of Windows' Settings, or the list of Wi-Fi networks. Only ms-settings and ms-availablenetworks addresses are opened.</summary>
+    /// <summary>Opens a page of Windows' Settings, the list of Wi-Fi networks or the Camera app. Nothing else is opened.</summary>
     void OpenSettings(string address);
 
     /// <summary>

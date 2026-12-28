@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AMFixIt.Core.Camera;
 using AMFixIt.Core.Fixing;
 using AMFixIt.Core.Internet;
 using AMFixIt.Core.Printing;
@@ -18,6 +19,7 @@ public sealed partial record SupportFile(string App, string Version, string Wind
     public const string SoundProblem = "sound";
     public const string PrinterProblem = "printer";
     public const string InternetProblem = "internet";
+    public const string CameraProblem = "camera";
 
     /// <summary>A line about the PC, written by whoever turns the file into a test. The app leaves it empty.</summary>
     public string? Note { get; init; }
@@ -28,6 +30,9 @@ public sealed partial record SupportFile(string App, string Version, string Wind
 
     /// <summary>Wi-Fi network names and addresses are never read into this, so there's nothing to take out.</summary>
     public NetState? Internet { get; init; }
+
+    /// <summary>Programs are kept by name only, never their full path, which can hold the person's user name.</summary>
+    public CameraState? Camera { get; init; }
 
     /// <summary>What the app made of it, so whoever reads the file can see what it said.</summary>
     public IReadOnlyList<SupportFinding>? Found { get; init; }
@@ -59,6 +64,13 @@ public sealed partial record SupportFile(string App, string Version, string Wind
         {
             Internet = state,
             Found = NetChecker.Check(state).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
+        };
+
+    public static SupportFile ForCamera(CameraState state, string version, string windows, DateTimeOffset saved) =>
+        new("AM Fix It", version, windows, saved, CameraProblem)
+        {
+            Camera = state,
+            Found = CameraChecker.Check(state).Select(f => new SupportFinding(f.Id, f.State, f.Fix?.Kind)).ToList(),
         };
 
     public string Write() => JsonSerializer.Serialize(this, Options);

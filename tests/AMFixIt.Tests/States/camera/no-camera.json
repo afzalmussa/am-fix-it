@@ -1,0 +1,23 @@
+{
+  "app": "AM Fix It",
+  "version": "0.4.0",
+  "windows": "Windows 11 (10.0.26100)",
+  "saved": "2026-12-28T14:00:00+00:00",
+  "problem": "camera",
+  "note": "Desktop with no webcam plugged in.",
+  "camera": {
+    "devices": [],
+    "blockedByRule": false,
+    "forPc": "Allowed",
+    "forApps": "Allowed",
+    "forDesktopApps": "Allowed",
+    "deniedApps": [],
+    "inUseBy": []
+  },
+  "found": [
+    {
+      "id": "camera.devices",
+      "state": "Problem"
+    }
+  ]
+}

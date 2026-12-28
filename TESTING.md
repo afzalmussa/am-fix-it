@@ -62,3 +62,18 @@ No Wi-Fi or internet now opens too. A laptop with Wi-Fi is best. Some steps cut 
 12. **Hotel or café Wi-Fi.** If you're on a network with a sign-in page, The internet says "Worth a look". **Open the sign-in page** brings it up.
 13. **Get Help with no internet.** With the internet cut as in step 8, open Windows' own Get Help app and search for "network troubleshooter". Note what it does, because Windows' own fix for no internet needs the internet. AM Fix It should still work.
 14. **Save details for support.** Save the file and open it in Notepad: it lists the adapters by make and model. Your Wi-Fi network's name, its password and your addresses aren't anywhere in it.
+
+## Version 0.4 (phase 4): camera
+
+Camera not working now opens too, so all four problems work. A laptop with a built-in camera is best. Before you start, open Settings > Privacy & security > Camera next to AM Fix It.
+
+1. **All fine.** Choose **Camera not working**. Cameras names your camera, and the privacy lines say "Looks fine". **Open the Camera app** shows your picture.
+2. **Programs blocked** (`AllowCameraForDesktopApps`). In camera privacy settings, switch off "Let desktop apps access your camera". **Check again**: Let programs use your camera says "Needs fixing". **Allow it**, with no permission box, and Zoom, Teams or the browser can use the camera again. **Undo** switches it off.
+3. **Apps blocked** (`AllowCameraForApps`). Switch off "Let apps access your camera". **Check again**: it says apps aren't allowed, and the programs line isn't shown. **Allow it**. **Undo** switches it off again, so switch it back on yourself.
+4. **One app blocked** (`AllowCameraForApp`). Under "Let apps access your camera", switch off Camera only. **Check again**: Camera says "Worth a look". **Allow it**. **Undo** switches it off.
+5. **Camera access off for the PC** (`AllowCameraForPc`). Switch off "Camera access" at the top. **Check again**: Camera access says "Needs fixing" and the button says Windows will ask for permission. Say yes, and it comes back on.
+6. **Camera switched off** (`SwitchOnDevice`). In Device Manager, open Cameras, right-click the camera and choose Disable device. **Check again**: it names the camera and says it's switched off. **Switch it on**, say yes to Windows, and it says "Fixed".
+7. **In use.** Open the Camera app, leave it open, and **Check again**: Programs using the camera says "Worth a look" and names it. Close it and check again.
+8. **Camera cover or key.** If your laptop has a sliding cover or a camera key, close it and open the Camera app. Note whether AM Fix It's first line still says fine: Windows can't see a closed cover, so the tip under it is what helps here.
+9. **No camera.** On a desktop with no webcam, it says it can't find one and what to try. Plug a USB webcam in and **Check again**.
+10. **Save details for support.** Save the file and open it in Notepad: programs using the camera are listed by name only, with no folders or user names.

@@ -77,6 +77,18 @@ public enum FixKind
 
     /// <summary>Stop sending web traffic through a proxy server. Can be undone.</summary>
     TurnOffProxy,
+
+    /// <summary>Turn on "Camera access" for the whole PC. Needs permission.</summary>
+    AllowCameraForPc,
+
+    /// <summary>Turn on "Let apps access your camera". Can be undone.</summary>
+    AllowCameraForApps,
+
+    /// <summary>Turn on "Let desktop apps access your camera", which covers most video call programs and browsers. Can be undone.</summary>
+    AllowCameraForDesktopApps,
+
+    /// <summary>Let one app from the Microsoft Store use the camera. Can be undone.</summary>
+    AllowCameraForApp,
 }
 
 /// <summary>A fix the app can make, and exactly what it will change.</summary>
